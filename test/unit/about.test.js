@@ -43,10 +43,12 @@ test('the attribution comes plain (log) or as Markdown links (for the model), sa
 });
 
 test('another MOTIS instance is named as the source, still with the OpenStreetMap attribution', () => {
-  const text = attribution('https://motis.example.org');
-  assert.ok(text.includes('https://motis.example.org'));
-  assert.ok(!text.includes(TRANSITOUS_SOURCES));
-  assert.ok(text.includes(OSM_COPYRIGHT));
+  // Exact comparison (an `includes` check on a URL reads like a host check to code scanners).
+  assert.equal(
+    attribution('https://motis.example.org'),
+    `the MOTIS instance at https://motis.example.org and OpenStreetMap (${OSM_COPYRIGHT})`,
+  );
+  assert.ok(!attribution('https://motis.example.org').includes(TRANSITOUS_SOURCES));
 });
 
 test('the attribution hint is a keyed line of data: sources with links, no versions, no command', () => {
