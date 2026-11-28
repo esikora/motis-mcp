@@ -1,0 +1,60 @@
+name: CI
+
+# Offline checks only: build, unit/protocol tests, dependency audit.
+# The live smoke test (npm run test:smoke) must NOT run here: transitous.org is a
+# volunteer-run service and asks clients not to call it from CI crons.
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly, Monday 05:23 UTC: catches breakage from new dependency releases
+    # without any code change on our side.
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per branch/PR at a time; a newer push cancels the older run
+# (saves Actions minutes on the private repo's free quota).
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      # Sized for the free Actions quota of a private repo (Windows minutes count double):
+      # Linux on the engines floor (22) and current LTS (24), Windows on 24 only.
+      # Widen to the full OS x Node matrix once the repo is public (see BACKLOG.md).
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: windows-latest, node: 24 }
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and run offline tests
+        run: npm test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high

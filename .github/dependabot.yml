@@ -1,0 +1,37 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Supply-chain safety: only propose versions that have been public for 14 days, so that
+    # compromised releases are usually detected and pulled before we see them. Security
+    # updates for known vulnerabilities are not delayed by this.
+    cooldown:
+      default-days: 14
+    groups:
+      # One PR for all minor/patch updates; majors come as separate PRs.
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Pinned to the lowest supported Node version (engines: >=22); moves only with it.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: deps
+    # Note for reviewers: before merging an update of @motis-project/motis-client, check
+    # docs/backend-behaviour.md > "MOTIS requests"; the golden tests in CI catch output changes.
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

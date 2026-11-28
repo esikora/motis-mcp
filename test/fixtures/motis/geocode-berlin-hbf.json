@@ -1,0 +1,672 @@
+[
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Berlin Hbf",
+  "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:2:52",
+  "lat": 52.52499,
+  "lon": 13.369186000000003,
+  "level": -2,
+  "country": "DE",
+  "zip": "10557",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Berlin",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Mitte",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Moabit",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -30.48780632019043,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "COACH",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "SUBWAY",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.04688379913568497
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "S+U Hauptbahnhof/Washingtonplatz (Berlin)",
+  "id": "de-VBB_de:11000:900003205::4",
+  "lat": 52.523340000000005,
+  "lon": 13.370220999999999,
+  "country": "DE",
+  "zip": "10557",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Berlin",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Mitte",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Moabit",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -23.350000381469727,
+  "modes": [
+   "BUS"
+  ],
+  "importance": 0.0000625976754236035
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Hauptbahnhof Süd",
+  "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+  "lat": 48.13988,
+  "lon": 11.557491,
+  "country": "DE",
+  "zip": "80335",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Bayern",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Oberbayern",
+    "adminLevel": 5,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "München",
+    "adminLevel": 6,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Ludwigsvorstadt-Isarvorstadt",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -19.18930435180664,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "NIGHT_RAIL",
+   "RIDE_SHARING",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "SUBWAY",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.04283235967159271
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Wien Hauptbahnhof",
+  "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+  "lat": 48.185190000000006,
+  "lon": 16.376413,
+  "level": 1,
+  "country": "AT",
+  "zip": "1100",
+  "tz": "Europe/Vienna",
+  "areas": [
+   {
+    "name": "Österreich",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Wien",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Favoriten",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Katastralgemeinde Favoriten",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -19.182592391967773,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "COACH",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "SUBWAY",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.06704594194889069
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Hauptbahnhof/ZOB",
+  "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+  "lat": 53.552383,
+  "lon": 10.007493,
+  "level": -1,
+  "country": "DE",
+  "zip": "20099",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Hamburg",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Hamburg-Mitte",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "St. Georg",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -18.955055236816406,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "COACH",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "SUBWAY",
+   "BUS"
+  ],
+  "importance": 0.027879927307367325
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Hauptbahnhof (tief)",
+  "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+  "lat": 48.784748,
+  "lon": 9.183216999999999,
+  "country": "DE",
+  "zip": "70173",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Baden-Württemberg",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Regierungsbezirk Stuttgart",
+    "adminLevel": 5,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Stuttgart",
+    "adminLevel": 6,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Stuttgart-Mitte",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Hauptbahnhof",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -18.814348220825195,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "SUBWAY",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.034008145332336426
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Linz Hauptbahnhof",
+  "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+  "lat": 48.290676000000005,
+  "lon": 14.291171999999998,
+  "level": -2,
+  "country": "AT",
+  "zip": "4020",
+  "tz": "Europe/Vienna",
+  "areas": [
+   {
+    "name": "Österreich",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Oberösterreich",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Linz",
+    "adminLevel": 6,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Innere Stadt",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -18.712810516357422,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.02834942750632763
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Graz Hauptbahnhof",
+  "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+  "lat": 47.072483,
+  "lon": 15.417507,
+  "country": "AT",
+  "zip": "8020",
+  "tz": "Europe/Vienna",
+  "areas": [
+   {
+    "name": "Österreich",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Steiermark",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Graz",
+    "adminLevel": 6,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Lend",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Katastralgemeinde Lend",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -18.563016891479492,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "COACH",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.021508600562810898
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Köln Hauptbahnhof",
+  "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+  "lat": 50.943134,
+  "lon": 6.95809,
+  "level": 1,
+  "country": "DE",
+  "zip": "50667",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Nordrhein-Westfalen",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Regierungsbezirk Köln",
+    "adminLevel": 5,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Köln",
+    "adminLevel": 6,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Innenstadt",
+    "adminLevel": 9,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Altstadt-Nord",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -18.481021881103516,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "COACH",
+   "NIGHT_RAIL",
+   "REGIONAL_RAIL",
+   "SUBURBAN",
+   "TRAM",
+   "BUS"
+  ],
+  "importance": 0.018504543229937553
+ },
+ {
+  "type": "STOP",
+  "tokens": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "name": "Ulm Hauptbahnhof",
+  "id": "at-Railway-Current-Reference-Data-2026_de:08421:1008:31:1",
+  "lat": 48.399345000000004,
+  "lon": 9.982933000000001,
+  "country": "DE",
+  "zip": "89073",
+  "tz": "Europe/Berlin",
+  "areas": [
+   {
+    "name": "Deutschland",
+    "adminLevel": 2,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Baden-Württemberg",
+    "adminLevel": 4,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Regierungsbezirk Tübingen",
+    "adminLevel": 5,
+    "matched": false,
+    "unique": false,
+    "default": false
+   },
+   {
+    "name": "Ulm",
+    "adminLevel": 6,
+    "matched": false,
+    "unique": true,
+    "default": true
+   },
+   {
+    "name": "Mitte",
+    "adminLevel": 10,
+    "matched": false,
+    "unique": false,
+    "default": false
+   }
+  ],
+  "score": -18.410749435424805,
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "LONG_DISTANCE",
+   "COACH",
+   "NIGHT_RAIL",
+   "RIDE_SHARING",
+   "REGIONAL_RAIL",
+   "TRAM",
+   "BUS",
+   "ODM"
+  ],
+  "importance": 0.010283909738063812
+ }
+]

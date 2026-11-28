@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.claude/settings.local.json
+
+# Credentials must never be committed; keep env files outside the repo (see README-DEV.md)
+.env
+.env.*
+*.env

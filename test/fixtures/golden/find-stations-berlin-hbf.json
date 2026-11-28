@@ -1,0 +1,95 @@
+{
+ "tool": "find_stations",
+ "args": {
+  "query": "Berlin Hbf"
+ },
+ "result": [
+  {
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:2:52",
+   "type": "station",
+   "name": "Berlin Hbf",
+   "address": "Berlin, Deutschland",
+   "latitude": 52.52499,
+   "longitude": 13.369186000000003,
+   "tz": "Europe/Berlin",
+   "products": [
+    "nationalExpress",
+    "national",
+    "regional",
+    "suburban",
+    "subway",
+    "tram",
+    "bus",
+    "coach"
+   ]
+  },
+  {
+   "id": "de-VBB_de:11000:900003205::4",
+   "type": "station",
+   "name": "S+U Hauptbahnhof/Washingtonplatz (Berlin)",
+   "address": "Berlin, Deutschland",
+   "latitude": 52.523340000000005,
+   "longitude": 13.370220999999999,
+   "tz": "Europe/Berlin",
+   "products": [
+    "bus"
+   ]
+  },
+  {
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "type": "station",
+   "name": "Hauptbahnhof Süd",
+   "address": "München, Bayern, Deutschland",
+   "latitude": 48.13988,
+   "longitude": 11.557491,
+   "tz": "Europe/Berlin",
+   "products": [
+    "nationalExpress",
+    "national",
+    "regional",
+    "suburban",
+    "subway",
+    "tram",
+    "bus"
+   ]
+  },
+  {
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "type": "station",
+   "name": "Wien Hauptbahnhof",
+   "address": "Wien, Österreich",
+   "latitude": 48.185190000000006,
+   "longitude": 16.376413,
+   "tz": "Europe/Vienna",
+   "products": [
+    "nationalExpress",
+    "national",
+    "regional",
+    "suburban",
+    "subway",
+    "tram",
+    "bus",
+    "coach"
+   ]
+  },
+  {
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "type": "station",
+   "name": "Hauptbahnhof/ZOB",
+   "address": "Hamburg, Deutschland",
+   "latitude": 53.552383,
+   "longitude": 10.007493,
+   "tz": "Europe/Berlin",
+   "products": [
+    "nationalExpress",
+    "national",
+    "regional",
+    "suburban",
+    "subway",
+    "bus",
+    "coach"
+   ]
+  }
+ ],
+ "hints": null
+}

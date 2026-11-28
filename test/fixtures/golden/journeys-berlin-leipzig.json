@@ -1,0 +1,142 @@
+{
+ "tool": "plan_journey",
+ "args": {
+  "from": "de_x",
+  "to": "de_y"
+ },
+ "result": {
+  "journeys": [
+   {
+    "legs": [
+     {
+      "origin": {
+       "id": "de-DELFI_de:11000:900003201",
+       "name": "S+U Berlin Hauptbahnhof",
+       "tz": "Europe/Berlin"
+      },
+      "destination": {
+       "id": "de-DELFI_de:14713:8010205",
+       "name": "Leipzig Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "departure": "2026-11-26T16:29:00+01:00",
+      "departurePlatform": "3",
+      "arrival": "2026-11-26T17:46:00+01:00",
+      "arrivalPlatform": "11",
+      "tripId": "20261126_14:18_de-DELFI_3490173003",
+      "line": {
+       "name": "ICE 603",
+       "product": "nationalExpress",
+       "mode": "train",
+       "operator": "DB Fernverkehr AG"
+      },
+      "direction": "Nürnberg Hbf"
+     }
+    ]
+   },
+   {
+    "legs": [
+     {
+      "origin": {
+       "id": "de-DELFI_de:11000:900003201",
+       "name": "S+U Berlin Hauptbahnhof",
+       "tz": "Europe/Berlin"
+      },
+      "destination": {
+       "id": "de-DELFI_de:15002:8010159",
+       "name": "Halle (Saale) Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "departure": "2026-11-26T16:43:00+01:00",
+      "departurePlatform": "3",
+      "arrival": "2026-11-26T17:51:00+01:00",
+      "arrivalPlatform": "6",
+      "tripId": "20261126_16:43_de-DELFI_3490164236",
+      "line": {
+       "name": "ICE 379",
+       "product": "nationalExpress",
+       "mode": "train",
+       "operator": "DB Fernverkehr AG"
+      },
+      "direction": "Basel SBB"
+     },
+     {
+      "origin": {
+       "id": "de-DELFI_de:15002:8010159",
+       "name": "Halle (Saale) Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "destination": {
+       "id": "de-DELFI_de:15002:8010159",
+       "name": "Halle (Saale) Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "departure": "2026-11-26T17:51:00+01:00",
+      "arrival": "2026-11-26T17:56:00+01:00",
+      "walking": true,
+      "distance": 50
+     },
+     {
+      "origin": {
+       "id": "de-DELFI_de:15002:8010159",
+       "name": "Halle (Saale) Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "destination": {
+       "id": "de-DELFI_de:14713:8010205",
+       "name": "Leipzig Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "departure": "2026-11-26T18:01:00+01:00",
+      "plannedDeparture": "2026-11-26T17:56:00+01:00",
+      "departureDelay": 300,
+      "departurePlatform": "9",
+      "arrival": "2026-11-26T18:19:00+01:00",
+      "plannedArrival": "2026-11-26T18:15:00+01:00",
+      "arrivalDelay": 240,
+      "arrivalPlatform": "13",
+      "tripId": "20261126_13:33_de-DELFI_3490183925",
+      "line": {
+       "name": "IC 2239",
+       "product": "national",
+       "mode": "train",
+       "operator": "DB Fernverkehr AG"
+      },
+      "direction": "Leipzig Hbf"
+     }
+    ]
+   },
+   {
+    "legs": [
+     {
+      "origin": {
+       "id": "de-DELFI_de:11000:900003201",
+       "name": "S+U Berlin Hauptbahnhof",
+       "tz": "Europe/Berlin"
+      },
+      "destination": {
+       "id": "de-DELFI_de:14713:8010205",
+       "name": "Leipzig Hbf",
+       "tz": "Europe/Berlin"
+      },
+      "departure": "2026-11-26T17:27:00+01:00",
+      "departurePlatform": "4",
+      "arrival": "2026-11-26T18:42:00+01:00",
+      "arrivalPlatform": "11",
+      "tripId": "20261126_17:17_de-DELFI_3490162179",
+      "line": {
+       "name": "ICE 695",
+       "product": "nationalExpress",
+       "mode": "train",
+       "operator": "DB Fernverkehr AG"
+      },
+      "direction": "Hauptbahnhof"
+     }
+    ]
+   }
+  ],
+  "earlierRef": "EARLIER|1795704480",
+  "laterRef": "LATER|1795710480"
+ },
+ "hints": null
+}

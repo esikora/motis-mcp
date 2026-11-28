@@ -1,0 +1,400 @@
+{
+ "stopTimes": [
+  {
+   "place": {
+    "name": "King's Cross St. Pancras",
+    "stopId": "gb-great-britain_9400ZZLUKSX5",
+    "parentId": "gb-great-britain_940GZZLUKSX",
+    "importance": 0.008423816412687302,
+    "lat": 51.530693,
+    "lon": -0.12421620000000003,
+    "level": -3,
+    "tz": "Europe/London",
+    "arrival": "2026-11-20T09:00:00Z",
+    "departure": "2026-11-20T09:00:00Z",
+    "scheduledArrival": "2026-11-20T09:00:00Z",
+    "scheduledDeparture": "2026-11-20T09:00:00Z",
+    "scheduledTrack": "8",
+    "track": "8",
+    "description": "-",
+    "vertexType": "TRANSIT",
+    "pickupType": "NORMAL",
+    "dropoffType": "NORMAL",
+    "cancelled": false,
+    "arrivalTimestampReason": "NO_RT_DATA",
+    "departureTimestampReason": "NO_RT_DATA",
+    "alerts": [
+     {
+      "communicationPeriod": [
+       {
+        "start": "2026-11-14T01:30:00Z",
+        "end": "2026-11-15T01:30:00Z"
+       }
+      ],
+      "impactPeriod": [
+       {
+        "start": "2026-11-14T01:30:00Z",
+        "end": "2026-11-15T01:30:00Z"
+       }
+      ],
+      "cause": "MAINTENANCE",
+      "effect": "NO_SERVICE",
+      "headerText": "Part Closure",
+      "descriptionText": "NORTHERN LINE: From 0130 Saturday 14 until 0130 Sunday 15 November, no service between Euston (Bank Branch) / Charing Cross and Morden / Battersea Power Station. There will be no Friday Night Tube service between Charing Cross and Morden. Replacement bus services operate during day hours only, for Night journeys please use Night Bus services"
+     },
+     {
+      "communicationPeriod": [
+       {
+        "start": "2026-11-15T01:30:00Z",
+        "end": "2026-11-15T05:30:00Z"
+       }
+      ],
+      "impactPeriod": [
+       {
+        "start": "2026-11-15T01:30:00Z",
+        "end": "2026-11-15T05:30:00Z"
+       }
+      ],
+      "cause": "MAINTENANCE",
+      "effect": "NO_SERVICE",
+      "headerText": "Part Closure",
+      "descriptionText": "NORTHERN LINE: From 0130 until 0530 Sunday 15 November, no Saturday Night Tube service between East Finchley / Golders Green and Morden. Please use Night Bus services."
+     },
+     {
+      "communicationPeriod": [
+       {
+        "start": "2026-11-15T05:30:00Z",
+        "end": "2026-11-16T01:30:00Z"
+       }
+      ],
+      "impactPeriod": [
+       {
+        "start": "2026-11-15T05:30:00Z",
+        "end": "2026-11-16T01:30:00Z"
+       }
+      ],
+      "cause": "MAINTENANCE",
+      "effect": "NO_SERVICE",
+      "headerText": "Part Closure",
+      "descriptionText": "NORTHERN LINE: From 0530 Sunday 15 November, no service between Euston (Bank Branch) / Charing Cross and Morden / Battersea Power Station. Replacement bus services operate."
+     }
+    ],
+    "modes": [
+     "SUBWAY",
+     "BUS"
+    ]
+   },
+   "mode": "SUBWAY",
+   "realTime": false,
+   "headsign": "Morden",
+   "tripFrom": {
+    "name": "Golders Green",
+    "stopId": "gb-great-britain_9400ZZLUGGN2",
+    "parentId": "gb-great-britain_940GZZLUGGN",
+    "importance": 0.008333935402333736,
+    "lat": 51.572437,
+    "lon": -0.19400325000000004,
+    "tz": "Europe/London",
+    "description": "-",
+    "vertexType": "TRANSIT",
+    "pickupType": "NORMAL",
+    "dropoffType": "NOT_ALLOWED",
+    "cancelled": false,
+    "departureTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "COACH",
+     "SUBWAY",
+     "BUS"
+    ]
+   },
+   "tripTo": {
+    "name": "Morden",
+    "stopId": "gb-great-britain_9400ZZLUMDN2",
+    "parentId": "gb-great-britain_940GZZLUMDN",
+    "importance": 0.002091999165713787,
+    "lat": 51.40261,
+    "lon": -0.19479655000000004,
+    "tz": "Europe/London",
+    "scheduledTrack": "2-5",
+    "track": "2-5",
+    "description": "-",
+    "vertexType": "TRANSIT",
+    "pickupType": "NOT_ALLOWED",
+    "dropoffType": "NORMAL",
+    "cancelled": false,
+    "arrivalTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "SUBWAY",
+     "BUS"
+    ]
+   },
+   "agencyId": "LULD",
+   "agencyName": "London Underground (TfL)",
+   "agencyUrl": "https://tfl.gov.uk/modes/tube/",
+   "routeId": "gb-great-britain_10423673",
+   "routeUrl": "",
+   "directionId": "1",
+   "routeColor": "000000",
+   "routeTextColor": "ffffff",
+   "tripId": "20261120_08:45_gb-great-britain_VJc49021c7d22005692668f96e1ffa48e3c9e55860",
+   "routeType": 1,
+   "routeShortName": "Northern",
+   "routeLongName": "",
+   "tripShortName": "",
+   "displayName": "Northern",
+   "pickupDropoffType": "NORMAL",
+   "cancelled": false,
+   "tripCancelled": false,
+   "bikesAllowed": false,
+   "wheelchairAccessible": "ACCESSIBLE",
+   "reservation": "NONE",
+   "source": "gb_great-britain.gtfs.zip/stop_times.txt:919605:919630"
+  },
+  {
+   "place": {
+    "name": "St Pancras International Station",
+    "stopId": "gb-great-britain_490004722A",
+    "parentId": "gb-great-britain_490G01276S",
+    "importance": 0.0010807843646034598,
+    "lat": 51.52938,
+    "lon": -0.12512979999999999,
+    "tz": "Europe/London",
+    "arrival": "2026-11-20T09:00:00Z",
+    "departure": "2026-11-20T09:00:00Z",
+    "scheduledArrival": "2026-11-20T09:00:00Z",
+    "scheduledDeparture": "2026-11-20T09:00:00Z",
+    "scheduledTrack": "A",
+    "track": "A",
+    "stopCode": "72626",
+    "description": "Stop A",
+    "vertexType": "TRANSIT",
+    "pickupType": "NORMAL",
+    "dropoffType": "NORMAL",
+    "cancelled": false,
+    "arrivalTimestampReason": "NO_RT_DATA",
+    "departureTimestampReason": "NO_RT_DATA",
+    "alerts": [
+     {
+      "communicationPeriod": [
+       {
+        "start": "2026-11-16T09:00:00Z",
+        "end": "2026-11-22T18:00:00Z"
+       }
+      ],
+      "impactPeriod": [
+       {
+        "start": "2026-11-16T09:00:00Z",
+        "end": "2026-11-22T18:00:00Z"
+       }
+      ],
+      "cause": "MAINTENANCE",
+      "effect": "MODIFIED_SERVICE",
+      "headerText": "Special Service",
+      "descriptionText": "SOUTHAMPTON ROW, WC1: From Monday 16 November 09:00 until Sunday 22 November 18:00, ROUTES 1, 68, 91, N91 and SL6 towards Euston / Russell Square / Camden / Kings Cross are on diversion due to water works. Buses are not serving the stop \"Southampton Row / Theobald's Road\" (Y)."
+     },
+     {
+      "communicationPeriod": [
+       {
+        "start": "2026-11-14T00:01:00Z",
+        "end": "2026-11-15T23:59:00Z"
+       }
+      ],
+      "impactPeriod": [
+       {
+        "start": "2026-11-14T00:01:00Z",
+        "end": "2026-11-15T23:59:00Z"
+       }
+      ],
+      "cause": "MAINTENANCE",
+      "effect": "MODIFIED_SERVICE",
+      "headerText": "Special Service",
+      "descriptionText": "TRAFALGAR SQUARE, WC2 - From 00:01 14 November 2026 until 23:59 15 November 2026, ROUTES 15 91 N91 N550 N551 towards Trafalgar Square are stopping short of the normal service route at Aldwych due to a crane operation. Bus stops between 'Aldwych' and 'Charing Cross Station' will be missed in both directions. Please plan ahead and allow extra time for your journey."
+     }
+    ],
+    "modes": [
+     "HIGHSPEED_RAIL",
+     "REGIONAL_RAIL",
+     "BUS"
+    ]
+   },
+   "mode": "BUS",
+   "realTime": false,
+   "headsign": "Charing Cross",
+   "tripFrom": {
+    "name": "Wood Green Station",
+    "stopId": "gb-great-britain_490000275F",
+    "parentId": "gb-great-britain_490G00275D",
+    "importance": 0.001952109974808991,
+    "lat": 51.597170000000006,
+    "lon": -0.10908500000000002,
+    "tz": "Europe/London",
+    "scheduledTrack": "F",
+    "track": "F",
+    "stopCode": "59146",
+    "description": "Stop F",
+    "vertexType": "TRANSIT",
+    "pickupType": "NORMAL",
+    "dropoffType": "NOT_ALLOWED",
+    "cancelled": false,
+    "departureTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "SUBWAY",
+     "BUS"
+    ]
+   },
+   "tripTo": {
+    "name": "Whitehall / Trafalgar Square",
+    "stopId": "gb-great-britain_490014585N",
+    "parentId": "gb-great-britain_490G000832",
+    "importance": 0.00005362014417187311,
+    "lat": 51.506313000000006,
+    "lon": -0.127022,
+    "tz": "Europe/London",
+    "scheduledTrack": "N",
+    "track": "N",
+    "stopCode": "48235",
+    "description": "WHITEHALL, Stop N",
+    "vertexType": "TRANSIT",
+    "pickupType": "NOT_ALLOWED",
+    "dropoffType": "NORMAL",
+    "cancelled": false,
+    "arrivalTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "BUS"
+    ]
+   },
+   "agencyId": "TFLO",
+   "agencyName": "London Buses",
+   "agencyUrl": "https://tfl.gov.uk/modes/buses/",
+   "routeId": "gb-great-britain_12364563",
+   "routeUrl": "",
+   "directionId": "0",
+   "routeColor": "e1251b",
+   "routeTextColor": "ffffff",
+   "tripId": "20261120_08:10_gb-great-britain_VJ528df8fc1647aaeccc63465ebbd1230da5ee16c0",
+   "routeType": 3,
+   "routeShortName": "91",
+   "routeLongName": "",
+   "tripShortName": "",
+   "displayName": "91",
+   "pickupDropoffType": "NORMAL",
+   "cancelled": false,
+   "tripCancelled": false,
+   "bikesAllowed": false,
+   "wheelchairAccessible": "NOT_ACCESSIBLE",
+   "reservation": "NONE",
+   "source": "gb_great-britain.gtfs.zip/stop_times.txt:16133635:16133676"
+  },
+  {
+   "place": {
+    "name": "King's Cross St. Pancras",
+    "stopId": "gb-great-britain_9400ZZLUKSX8",
+    "parentId": "gb-great-britain_940GZZLUKSX",
+    "importance": 0.008423816412687302,
+    "lat": 51.52966,
+    "lon": -0.12447825000000001,
+    "level": -2,
+    "tz": "Europe/London",
+    "arrival": "2026-11-20T09:00:00Z",
+    "departure": "2026-11-20T09:00:00Z",
+    "scheduledArrival": "2026-11-20T09:00:00Z",
+    "scheduledDeparture": "2026-11-20T09:00:00Z",
+    "scheduledTrack": "1",
+    "track": "1",
+    "vertexType": "TRANSIT",
+    "pickupType": "NORMAL",
+    "dropoffType": "NORMAL",
+    "cancelled": false,
+    "arrivalTimestampReason": "NO_RT_DATA",
+    "departureTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "SUBWAY",
+     "BUS"
+    ]
+   },
+   "mode": "SUBWAY",
+   "realTime": false,
+   "headsign": "Hammersmith",
+   "tripFrom": {
+    "name": "Edgware Road",
+    "stopId": "gb-great-britain_9400ZZLUERC3",
+    "parentId": "gb-great-britain_940GZZLUERC",
+    "importance": 0.0037874074187129736,
+    "lat": 51.520123000000005,
+    "lon": -0.16684411000000005,
+    "tz": "Europe/London",
+    "scheduledTrack": "3",
+    "track": "3",
+    "description": "-",
+    "vertexType": "TRANSIT",
+    "pickupType": "NORMAL",
+    "dropoffType": "NOT_ALLOWED",
+    "cancelled": false,
+    "departureTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "SUBWAY",
+     "BUS"
+    ]
+   },
+   "tripTo": {
+    "name": "Hammersmith",
+    "stopId": "gb-great-britain_9400ZZLUHSC1",
+    "parentId": "gb-great-britain_940GZZLUHSC",
+    "importance": 0.004195587243884802,
+    "lat": 51.494133000000005,
+    "lon": -0.22503674000000004,
+    "tz": "Europe/London",
+    "scheduledTrack": "1-3",
+    "track": "1-3",
+    "description": "-",
+    "vertexType": "TRANSIT",
+    "pickupType": "NOT_ALLOWED",
+    "dropoffType": "NORMAL",
+    "cancelled": false,
+    "arrivalTimestampReason": "NO_RT_DATA",
+    "modes": [
+     "SUBWAY"
+    ]
+   },
+   "agencyId": "LULD",
+   "agencyName": "London Underground (TfL)",
+   "agencyUrl": "https://tfl.gov.uk/modes/tube/",
+   "routeId": "gb-great-britain_13031477",
+   "routeUrl": "",
+   "directionId": "1",
+   "routeColor": "ffcd00",
+   "routeTextColor": "10069f",
+   "tripId": "20261120_08:15_gb-great-britain_VJ3211acdc87979bcc66648a2f95f813313dda7f4d",
+   "routeType": 1,
+   "routeShortName": "Circle",
+   "routeLongName": "",
+   "tripShortName": "",
+   "displayName": "Circle",
+   "pickupDropoffType": "NORMAL",
+   "cancelled": false,
+   "tripCancelled": false,
+   "bikesAllowed": false,
+   "wheelchairAccessible": "ACCESSIBLE",
+   "reservation": "NONE",
+   "source": "gb_great-britain.gtfs.zip/stop_times.txt:285098:285134"
+  }
+ ],
+ "place": {
+  "name": "St-Pancras-International",
+  "stopId": "fr-eurostar-gtfs-plan-de-transport-et-temps-reel_st_pancras_international_station_area",
+  "importance": 0.0010807843646034598,
+  "lat": 51.531425,
+  "lon": -0.126133,
+  "level": 1,
+  "tz": "Europe/London",
+  "stopCode": "7015400",
+  "vertexType": "TRANSIT",
+  "modes": [
+   "HIGHSPEED_RAIL",
+   "REGIONAL_RAIL",
+   "BUS"
+  ]
+ },
+ "previousPageCursor": "EARLIER|1795165140",
+ "nextPageCursor": "LATER|1795167060"
+}

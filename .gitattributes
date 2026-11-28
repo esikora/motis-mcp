@@ -1,0 +1,3 @@
+# Consistent LF line endings in the repo and in working copies on all OSes
+# (Windows and Linux CI runners, Windows development machine).
+* text=auto eol=lf

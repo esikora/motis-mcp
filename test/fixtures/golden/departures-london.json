@@ -1,0 +1,99 @@
+{
+ "tool": "get_departures",
+ "args": {
+  "stopId": "gb_x",
+  "results": 30
+ },
+ "result": {
+  "departures": [
+   {
+    "tripId": "20261120_08:45_gb-great-britain_VJc49021c7d22005692668f96e1ffa48e3c9e55860",
+    "when": "2026-11-20T09:00:00+00:00",
+    "platform": "8",
+    "line": {
+     "name": "Northern",
+     "product": "subway",
+     "mode": "train",
+     "operator": "London Underground (TfL)"
+    },
+    "direction": "Morden",
+    "stop": {
+     "id": "gb-great-britain_940GZZLUKSX",
+     "name": "King's Cross St. Pancras",
+     "tz": "Europe/London"
+    },
+    "alerts": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "tripId": "20261120_08:10_gb-great-britain_VJ528df8fc1647aaeccc63465ebbd1230da5ee16c0",
+    "when": "2026-11-20T09:00:00+00:00",
+    "platform": "A",
+    "line": {
+     "name": "91",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "London Buses"
+    },
+    "direction": "Charing Cross",
+    "stop": {
+     "id": "gb-great-britain_490G01276S",
+     "name": "St Pancras International Station",
+     "tz": "Europe/London"
+    },
+    "alerts": [
+     3,
+     4
+    ]
+   },
+   {
+    "tripId": "20261120_08:15_gb-great-britain_VJ3211acdc87979bcc66648a2f95f813313dda7f4d",
+    "when": "2026-11-20T09:00:00+00:00",
+    "platform": "1",
+    "line": {
+     "name": "Circle",
+     "product": "subway",
+     "mode": "train",
+     "operator": "London Underground (TfL)"
+    },
+    "direction": "Hammersmith",
+    "stop": {
+     "id": "gb-great-britain_940GZZLUKSX",
+     "name": "King's Cross St. Pancras",
+     "tz": "Europe/London"
+    }
+   }
+  ],
+  "alerts": [
+   {
+    "type": "hint",
+    "summary": "Part Closure",
+    "text": "NORTHERN LINE: From 0130 Saturday 14 until 0130 Sunday 15 November, no service between Euston (Bank Branch) / Charing Cross and Morden / Battersea Power Station. There will be no Friday Night Tube service between Charing Cross and Morden. Replacement bus services operate during day hours only, for Night journeys please use Night Bus services"
+   },
+   {
+    "type": "hint",
+    "summary": "Part Closure",
+    "text": "NORTHERN LINE: From 0130 until 0530 Sunday 15 November, no Saturday Night Tube service between East Finchley / Golders Green and Morden. Please use Night Bus services."
+   },
+   {
+    "type": "hint",
+    "summary": "Part Closure",
+    "text": "NORTHERN LINE: From 0530 Sunday 15 November, no service between Euston (Bank Branch) / Charing Cross and Morden / Battersea Power Station. Replacement bus services operate."
+   },
+   {
+    "type": "hint",
+    "summary": "Special Service",
+    "text": "SOUTHAMPTON ROW, WC1: From Monday 16 November 09:00 until Sunday 22 November 18:00, ROUTES 1, 68, 91, N91 and SL6 towards Euston / Russell Square / Camden / Kings Cross are on diversion due to water works. Buses are not serving the stop \"Southampton Row / Theobald's Road\" (Y)."
+   },
+   {
+    "type": "hint",
+    "summary": "Special Service",
+    "text": "TRAFALGAR SQUARE, WC2 - From 00:01 14 November 2026 until 23:59 15 November 2026, ROUTES 15 91 N91 N550 N551 towards Trafalgar Square are stopping short of the normal service route at Aldwych due to a crane operation. Bus stops between 'Aldwych' and 'Charing Cross Station' will be missed in both directions. Please plan ahead and allow extra time for your journey."
+   }
+  ]
+ },
+ "hints": "Hints:\n- Some stops are outside German time (Europe/London). Times are station-local: present them as such, and mention the zone if it differs from the user's or the journey crosses zones."
+}

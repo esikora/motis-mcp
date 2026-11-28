@@ -1,0 +1,46 @@
+{
+  "name": "motis-mcp",
+  "version": "0.1.0",
+  "description": "A local Model Context Protocol (MCP) server that exposes German public transport data by calling the Transitous/MOTIS API directly (@motis-project/motis-client).",
+  "main": "dist/index.js",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-info.mjs",
+    "start": "node dist/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "test": "npm run build && node --test test/unit/*.test.js",
+    "test:smoke": "npm run build && node --test test/smoke/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "public-transport",
+    "deutsche-bahn",
+    "motis",
+    "transitous",
+    "claude"
+  ],
+  "author": "esikora",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/esikora/motis-mcp.git"
+  },
+  "homepage": "https://github.com/esikora/motis-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/esikora/motis-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@motis-project/motis-client": "^2.11.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,467 @@
+{
+ "tool": "get_departures",
+ "args": {
+  "stopId": "de_x",
+  "results": 30
+ },
+ "result": {
+  "departures": [
+   {
+    "tripId": "20261126_15:11_de-VBB_308741214",
+    "when": "2026-11-26T15:48:00+01:00",
+    "delay": 0,
+    "platform": "15",
+    "line": {
+     "name": "S7",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Ahrensfelde Bhf (Berlin)",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:37_de-VBB_311893771",
+    "when": "2026-11-26T15:48:00+01:00",
+    "delay": 0,
+    "platform": "Pos. 11",
+    "line": {
+     "name": "245",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "S+U Zoologischer Garten",
+    "stop": {
+     "id": "de-VBB_de:11000:900003205::4",
+     "name": "S+U Hauptbahnhof/Washingtonplatz (Berlin)",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:48_de-VBB_311929269",
+    "when": "2026-11-26T15:48:00+01:00",
+    "delay": 0,
+    "platform": "Pos. 2",
+    "line": {
+     "name": "M41",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "Sonnenallee/Baumschulenstr.",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201::4",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:48_de-VBB_310000810",
+    "when": "2026-11-26T15:48:00+01:00",
+    "delay": 0,
+    "platform": "2 (U5)",
+    "line": {
+     "name": "U5",
+     "product": "subway",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "U Hönow (Berlin)",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_14:59_de-VBB_312234529",
+    "when": "2026-11-26T15:49:00+01:00",
+    "delay": 0,
+    "platform": "16",
+    "line": {
+     "name": "S9",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Spandau Bhf (Berlin)",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:00_de-VBB_311929836",
+    "when": "2026-11-26T15:46:00+01:00",
+    "platform": "Pos. 1",
+    "line": {
+     "name": "M41",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "S+U Hauptbahnhof",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201::5",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:33_de-VBB_311911580",
+    "when": "2026-11-26T15:50:00+01:00",
+    "plannedWhen": "2026-11-26T15:42:00+01:00",
+    "delay": 480,
+    "platform": "Pos. 5",
+    "line": {
+     "name": "M8",
+     "product": "tram",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "Herzbergstraße/ Siegfriedstraße -> Bus",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_14:47_de-VBB_311935745",
+    "when": "2026-11-26T15:50:00+01:00",
+    "plannedWhen": "2026-11-26T15:46:00+01:00",
+    "delay": 240,
+    "platform": "Pos. 4",
+    "line": {
+     "name": "M5",
+     "product": "tram",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "U Turmstr.",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:37_de-VBB_308729788",
+    "when": "2026-11-26T15:51:00+01:00",
+    "delay": 0,
+    "platform": "15",
+    "line": {
+     "name": "S5",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Hoppegarten",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:52_de-DELFI_3489795910",
+    "when": "2026-11-26T15:52:00+01:00",
+    "delay": 0,
+    "platform": "1",
+    "line": {
+     "name": "FEX",
+     "product": "regional",
+     "mode": "train",
+     "operator": "DB Regio AG Nordost"
+    },
+    "direction": "Flughafen BER",
+    "stop": {
+     "id": "de-DELFI_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:04_de-VBB_308692684",
+    "when": "2026-11-26T15:52:00+01:00",
+    "delay": 0,
+    "platform": "16",
+    "line": {
+     "name": "S3",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Charlottenburg Bhf (Berlin)",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:43_de-VBB_311911581",
+    "when": "2026-11-26T15:52:00+01:00",
+    "delay": 0,
+    "platform": "Pos. 5",
+    "line": {
+     "name": "M8",
+     "product": "tram",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "Herzbergstraße/ Siegfriedstraße -> Bus",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:52_de-VBB_310000812",
+    "when": "2026-11-26T15:52:00+01:00",
+    "delay": 0,
+    "platform": "2 (U5)",
+    "line": {
+     "name": "U5",
+     "product": "subway",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "U Hönow (Berlin)",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:42_de-VBB_308692373",
+    "when": "2026-11-26T15:53:00+01:00",
+    "delay": 0,
+    "platform": "15",
+    "line": {
+     "name": "S3",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Erkner Bhf",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:06_de-VBB_311912025",
+    "when": "2026-11-26T15:53:00+01:00",
+    "plannedWhen": "2026-11-26T15:51:00+01:00",
+    "delay": 120,
+    "platform": "Pos. 4",
+    "line": {
+     "name": "M8",
+     "product": "tram",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "U Turmstr.",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_14:50_de-VBB_308725810",
+    "when": "2026-11-26T15:54:00+01:00",
+    "delay": 0,
+    "platform": "16",
+    "line": {
+     "name": "S5",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Westkreuz (Berlin)",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:02_de-DELFI_3489789677",
+    "when": "2026-11-26T15:55:00+01:00",
+    "plannedWhen": "2026-11-26T15:54:00+01:00",
+    "delay": 60,
+    "platform": "7",
+    "line": {
+     "name": "RE4",
+     "product": "regional",
+     "mode": "train",
+     "operator": "DB Regio AG Nordost"
+    },
+    "direction": "S Spandau Bhf (Berlin)",
+    "stop": {
+     "id": "de-DELFI_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_13:36_de-DELFI_3490167360",
+    "when": "2026-11-26T15:56:00+01:00",
+    "plannedWhen": "2026-11-26T15:55:00+01:00",
+    "delay": 60,
+    "platform": "3",
+    "line": {
+     "name": "ICE 801",
+     "product": "nationalExpress",
+     "mode": "train",
+     "operator": "DB Fernverkehr AG"
+    },
+    "direction": "München Hbf",
+    "stop": {
+     "id": "de-DELFI_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:27_de-VBB_312234481",
+    "when": "2026-11-26T15:56:00+01:00",
+    "delay": 0,
+    "platform": "15",
+    "line": {
+     "name": "S9",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "Flughafen BER",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:55_de-VBB_311868742",
+    "when": "2026-11-26T15:56:00+01:00",
+    "plannedWhen": "2026-11-26T15:55:00+01:00",
+    "delay": 60,
+    "platform": "Pos. 2",
+    "line": {
+     "name": "123",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "Saatwinkler Damm/Mäckeritzwiesen",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201::4",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:15_de-VBB_311875646",
+    "when": "2026-11-26T15:56:00+01:00",
+    "plannedWhen": "2026-11-26T15:48:00+01:00",
+    "delay": 480,
+    "platform": "Pos. 3",
+    "line": {
+     "name": "147",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "U Leopoldplatz via S+U Wedding",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201::8",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:10_de-VBB_311929837",
+    "when": "2026-11-26T15:56:00+01:00",
+    "delay": 0,
+    "platform": "Pos. 1",
+    "line": {
+     "name": "M41",
+     "product": "bus",
+     "mode": "bus",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "S+U Hauptbahnhof",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201::5",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:48_de-VBB_311935353",
+    "when": "2026-11-26T15:56:00+01:00",
+    "delay": 0,
+    "platform": "Pos. 5",
+    "line": {
+     "name": "M5",
+     "product": "tram",
+     "mode": "train",
+     "operator": "Berliner Verkehrsbetriebe"
+    },
+    "direction": "Hohenschönhausen, Zingster Str.",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_13:39_de-DELFI_3479264470",
+    "when": "2026-11-26T15:57:00+01:00",
+    "platform": "2",
+    "line": {
+     "name": "FLX10",
+     "product": "national",
+     "mode": "train",
+     "operator": "FlixTrain-de"
+    },
+    "direction": "Hauptbahnhof",
+    "stop": {
+     "id": "de-DELFI_de:11000:900003200_G",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   },
+   {
+    "tripId": "20261126_15:21_de-VBB_308741311",
+    "when": "2026-11-26T15:57:00+01:00",
+    "delay": 0,
+    "platform": "16",
+    "line": {
+     "name": "S7",
+     "product": "suburban",
+     "mode": "train",
+     "operator": "S-Bahn Berlin GmbH"
+    },
+    "direction": "S Potsdam Hauptbahnhof",
+    "stop": {
+     "id": "de-VBB_de:11000:900003201",
+     "name": "S+U Berlin Hauptbahnhof",
+     "tz": "Europe/Berlin"
+    }
+   }
+  ]
+ },
+ "hints": null
+}

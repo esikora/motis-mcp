@@ -1,0 +1,156 @@
+{
+ "tool": "get_trip",
+ "args": {
+  "tripId": "t_x"
+ },
+ "result": {
+  "trip": {
+   "id": "20261126_14:18_de-DELFI_3490173003",
+   "line": {
+    "name": "ICE 603",
+    "product": "nationalExpress",
+    "mode": "train",
+    "operator": "DB Fernverkehr AG"
+   },
+   "direction": "Nürnberg Hbf",
+   "origin": {
+    "id": "de-DELFI_de:02000:8002553",
+    "name": "Hamburg-Altona",
+    "tz": "Europe/Berlin"
+   },
+   "destination": {
+    "id": "de-DELFI_de:09564:510",
+    "name": "Nürnberg Hbf",
+    "tz": "Europe/Berlin"
+   },
+   "departure": "2026-11-26T14:18:00+01:00",
+   "departurePlatform": "12",
+   "arrival": "2026-11-26T19:52:00+01:00",
+   "arrivalPlatform": "8",
+   "stopovers": [
+    {
+     "stop": {
+      "id": "de-DELFI_de:02000:8002548",
+      "name": "Hamburg Dammtor",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T14:28:00+01:00",
+     "departurePlatform": "4",
+     "arrival": "2026-11-26T14:26:00+01:00",
+     "arrivalPlatform": "4"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:02000:10950",
+      "name": "Hamburg Hbf",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T14:34:00+01:00",
+     "departurePlatform": "8A-F",
+     "arrival": "2026-11-26T14:31:00+01:00",
+     "arrivalPlatform": "8A-F"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:11000:900029101",
+      "name": "S Spandau Bhf (Berlin)",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T16:11:00+01:00",
+     "departurePlatform": "5",
+     "arrival": "2026-11-26T16:10:00+01:00",
+     "arrivalPlatform": "5"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:11000:900003201",
+      "name": "S+U Berlin Hauptbahnhof",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T16:29:00+01:00",
+     "departurePlatform": "3",
+     "arrival": "2026-11-26T16:22:00+01:00",
+     "arrivalPlatform": "3"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:11000:900058101",
+      "name": "S Südkreuz Bhf (Berlin)",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T16:35:00+01:00",
+     "departurePlatform": "5",
+     "arrival": "2026-11-26T16:33:00+01:00",
+     "arrivalPlatform": "5"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:15091:8010222",
+      "name": "Lutherstadt Wittenberg Hbf",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T17:12:00+01:00",
+     "departurePlatform": "2",
+     "arrival": "2026-11-26T17:10:00+01:00",
+     "arrivalPlatform": "2"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:15082:8010050",
+      "name": "Bitterfeld",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T17:29:00+01:00",
+     "departurePlatform": "4",
+     "arrival": "2026-11-26T17:27:00+01:00",
+     "arrivalPlatform": "4"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:14713:8010205",
+      "name": "Leipzig Hbf",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T17:53:00+01:00",
+     "departurePlatform": "11",
+     "arrival": "2026-11-26T17:46:00+01:00",
+     "arrivalPlatform": "11"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:16051:8010101",
+      "name": "Erfurt Hbf",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T18:35:00+01:00",
+     "departurePlatform": "1",
+     "arrival": "2026-11-26T18:33:00+01:00",
+     "arrivalPlatform": "1"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:09461:20010",
+      "name": "Bamberg",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T19:16:00+01:00",
+     "departurePlatform": "3",
+     "arrival": "2026-11-26T19:15:00+01:00",
+     "arrivalPlatform": "3"
+    },
+    {
+     "stop": {
+      "id": "de-DELFI_de:09562:3110",
+      "name": "Erlangen",
+      "tz": "Europe/Berlin"
+     },
+     "departure": "2026-11-26T19:38:00+01:00",
+     "departurePlatform": "4",
+     "arrival": "2026-11-26T19:36:00+01:00",
+     "arrivalPlatform": "4"
+    }
+   ]
+  }
+ },
+ "hints": null
+}

@@ -1,0 +1,71 @@
+name: Release
+
+# Runs when a version tag vX.Y.Z is pushed (docs/releases.md > "Making a release"):
+# checks tag and package.json agree, runs the offline tests, and creates a DRAFT GitHub Release
+# with the commit titles since the previous tag. The maintainer edits and publishes the draft.
+# No live smoke test here (transitous.org usage policy): run it before tagging.
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the draft release
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # tags and history: build version and release notes
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check tag matches package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$PKG" ]; then echo "::error::tag $TAG does not match package.json ($PKG)"; exit 1; fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and run offline tests
+        run: npm test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Check the build reports exactly the release version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          BUILT="v$(node -p "require('./dist/build-info.json').version")"
+          if [ "$BUILT" != "$TAG" ]; then echo "::error::build reports $BUILT, expected $TAG"; exit 1; fi
+
+      - name: Create draft release
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PREV="$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$TAG^" 2>/dev/null || true)"
+          RANGE="${PREV:+$PREV..}$TAG"
+          {
+            echo "## Changes"
+            echo
+            git log --no-merges --format='- %s' "$RANGE"
+            echo
+            echo "Setup: see the README. Requires Node.js 22+."
+          } > notes.md
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md

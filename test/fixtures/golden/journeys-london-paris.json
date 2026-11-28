@@ -1,0 +1,96 @@
+{
+ "tool": "plan_journey",
+ "args": {
+  "from": "gb_x",
+  "to": "fr_y"
+ },
+ "result": {
+  "journeys": [
+   {
+    "legs": [
+     {
+      "origin": {
+       "id": "fr-eurostar-gtfs-plan-de-transport-et-temps-reel_st_pancras_international_station_area",
+       "name": "St-Pancras-International",
+       "tz": "Europe/London"
+      },
+      "destination": {
+       "id": "fr-eurostar-gtfs-plan-de-transport-et-temps-reel_lille_europe_station_area",
+       "name": "Lille-Europe",
+       "tz": "Europe/Paris"
+      },
+      "departure": "2026-11-20T09:01:00+00:00",
+      "arrival": "2026-11-20T11:23:00+01:00",
+      "tripId": "20261120_10:01_fr-eurostar-gtfs-plan-de-transport-et-temps-reel_9116-1120",
+      "line": {
+       "name": "EST 9116",
+       "product": "nationalExpress",
+       "mode": "train",
+       "operator": "Eurostar"
+      },
+      "direction": "Bruxelles-Midi",
+      "compulsoryReservation": true
+     },
+     {
+      "origin": {
+       "id": "fr-eurostar-gtfs-plan-de-transport-et-temps-reel_lille_europe_station_area",
+       "name": "Lille-Europe",
+       "tz": "Europe/Paris"
+      },
+      "destination": {
+       "id": "fr-horaires-sncf_FR::LMU:77c5bfc0-cb0a-11e8-8bfa-f784c1c7c611:",
+       "name": "Lille Flandres",
+       "tz": "Europe/Paris"
+      },
+      "departure": "2026-11-20T11:23:00+01:00",
+      "arrival": "2026-11-20T11:30:00+01:00",
+      "walking": true,
+      "distance": 598
+     },
+     {
+      "origin": {
+       "id": "fr-horaires-sncf_FR::LMU:77c5bfc0-cb0a-11e8-8bfa-f784c1c7c611:",
+       "name": "Lille Flandres",
+       "tz": "Europe/Paris"
+      },
+      "destination": {
+       "id": "fr-horaires-sncf_FR::LMU:ab071640-cb0a-11e8-8bfa-f784c1c7c611:",
+       "name": "Paris Gare du Nord",
+       "tz": "Europe/Paris"
+      },
+      "departure": "2026-11-20T11:43:00+01:00",
+      "arrival": "2026-11-20T12:46:00+01:00",
+      "tripId": "20261120_11:43_fr-horaires-sncf_FR:ServiceJourney::SN7032FERRE_13338341",
+      "line": {
+       "name": "TGV INOUI 7032",
+       "product": "nationalExpress",
+       "mode": "train",
+       "operator": "SNCF VOYAGEURS"
+      },
+      "direction": "",
+      "compulsoryReservation": true
+     },
+     {
+      "origin": {
+       "id": "fr-horaires-sncf_FR::LMU:ab071640-cb0a-11e8-8bfa-f784c1c7c611:",
+       "name": "Paris Gare du Nord",
+       "tz": "Europe/Paris"
+      },
+      "destination": {
+       "id": "fr-reseau-urbain-et-interurbain-dile-de-france-mobilites_IDFM:71410",
+       "name": "Gare du Nord",
+       "tz": "Europe/Paris"
+      },
+      "departure": "2026-11-20T12:46:00+01:00",
+      "arrival": "2026-11-20T12:48:00+01:00",
+      "walking": true,
+      "distance": 142
+     }
+    ]
+   }
+  ],
+  "earlierRef": "EARLIER|1795165200",
+  "laterRef": "LATER|1795167120"
+ },
+ "hints": "Hints:\n- Some stops are outside German time (Europe/London, Europe/Paris). Times are station-local: present them as such, and mention the zone if it differs from the user's or the journey crosses zones."
+}
