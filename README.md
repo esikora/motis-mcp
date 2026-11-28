@@ -1,5 +1,7 @@
 # motis-mcp
 
+[![CI](https://github.com/esikora/motis-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/esikora/motis-mcp/actions/workflows/ci.yml)
+
 A local MCP (Model Context Protocol) server that gives Claude Desktop and Claude Code live access to German (and wider European) public transport data - station search, departures, arrivals, journey planning, and realtime trip tracking - so you can ask Claude things like *"when's the next train from Berlin Hbf to Munich Hbf tomorrow morning?"* and get real answers.
 
 It calls the [MOTIS](https://github.com/motis-project/motis) API of the public [Transitous](https://transitous.org) service **directly** from the MCP server's own Node.js process (via MOTIS' generated client [`@motis-project/motis-client`](https://www.npmjs.com/package/@motis-project/motis-client)). No extra service, no Docker container - just your own local process calling the backend directly.
