@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { McpTestClient } from '../test/helpers/mcp-client.js';
-import { GOLDEN_CALLS, recordedRoute, startFixtureBackend } from '../test/helpers/fixture-backend.js';
+import { GOLDEN_CALLS, goldenHints, recordedRoute, startFixtureBackend } from '../test/helpers/fixture-backend.js';
 
 const dir = fileURLToPath(new URL('../test/fixtures/golden/', import.meta.url));
 const diffOnly = process.argv.includes('--diff');
@@ -21,7 +21,7 @@ try {
   for (const [name, [tool, args]] of Object.entries(GOLDEN_CALLS)) {
     const res = await client.callTool(tool, args, { timeoutMs: 30000 });
     const [json, hints] = res.result.content;
-    const output = { tool, args, result: JSON.parse(json.text), hints: hints?.text ?? null };
+    const output = { tool, args, result: JSON.parse(json.text), hints: goldenHints(hints?.text) };
     const file = `${dir}${name}.json`;
     const text = JSON.stringify(output, null, 1) + '\n';
     if (diffOnly) {

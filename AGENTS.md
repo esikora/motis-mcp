@@ -14,10 +14,11 @@ A local MCP (Model Context Protocol) server, stdio transport, that exposes Germa
 | `src/motis.ts` | MOTIS request layer: base URL, User-Agent, timeout, errors | changing requests or error handling |
 | `src/compact.ts` | Raw MOTIS responses → compact output for agents | changing what a tool returns |
 | `src/products.ts`, `src/hints.ts` | Transport kinds; result hints | changing them |
+| `src/about.ts` | Versions, data attribution: server instructions, attribution line in every result, startup line (one source) | changing what the server says about itself |
 | `test/unit/` | Offline tests incl. golden outputs and the `tools/list` size budget | any code change |
 | `test/fixtures/`, `test/helpers/` | Recorded MOTIS responses and golden outputs; MCP test client and fake backend | adding a tool or a golden case |
 | `test/smoke/` | Live chained test against Transitous | verifying against the real backend (sparingly) |
-| `scripts/` | Golden-output recorder; build version; DB vs. Transitous comparison | changing outputs on purpose; re-checking DB |
+| `scripts/` | Golden-output recorder; build version; link check; DB vs. Transitous comparison | changing outputs on purpose; adding links to docs; re-checking DB |
 | `.github/` | CI, release workflow, Dependabot | changing CI or releases |
 | `docs/architecture.md` | How the server is built, stdout defence and dependency rules, errors, adding a tool | adding/changing a tool, touching `run()` or startup, adding a dependency |
 | `docs/motis-api.md` | All MOTIS endpoints and parameters, marked used/unused | new tools or parameters |
@@ -40,13 +41,14 @@ npm start         # node dist/index.js (run after build)
 npm run inspect   # npx @modelcontextprotocol/inspector node dist/index.js — interactive tool testing
 npm test          # build + offline tests (test/unit) — no network, safe to run freely
 npm run test:smoke # build + 17 live calls against the real Transitous backend (test/smoke)
+npm run check:links # external links in the Markdown files (network; relative links are in npm test)
 ```
 
 ## Hard rules
 
 1. **stdout carries only JSON-RPC.** Never use `console.log`; keep the `console.log = console.error` override in `src/index.ts` as a defence. Check new dependencies (and major upgrades) for stdout writes, including their error and debug paths; wrap or redirect them to stderr if needed. Breaking this silently disconnects the server. Details: `docs/architecture.md`.
 2. **Every tool response goes through `src/compact.ts`, and every list is capped** (`results` with a maximum). Raw MOTIS output overflows agents' tool-output limits.
-3. **Live calls are rationed.** `npm test` is offline and free to run. `npm run test:smoke` and ad-hoc live calls hit a volunteer-run service (transitous.org usage policy): use sparingly, never in loops or CI crons.
+3. **Live calls are rationed.** `npm test` is offline and free to run. `npm run test:smoke` and ad-hoc live calls hit a volunteer-run, best-effort service (README > "Data source & usage policy"): use sparingly, never in loops or CI crons (our own rule).
 4. **No credentials, local private paths, personal data or internal notes in repo files.** API keys (e.g. for DB APIs) stay outside the repo; the repository is public.
 5. **Golden outputs guard the parsing.** If a tool output changes on purpose, regenerate `test/fixtures/golden/` (`node scripts/record-golden.mjs`) and review the diff; never regenerate just to make a test pass.
 6. **Never hardcode or persist station or trip IDs** in code, tests or examples — they change (e.g. yearly feed renames).

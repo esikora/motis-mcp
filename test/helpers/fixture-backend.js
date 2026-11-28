@@ -3,9 +3,22 @@
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { ATTRIBUTION_KEY } from '../../dist/about.js';
 
 export const fixture = (name) =>
   readFileSync(fileURLToPath(new URL(`../fixtures/motis/${name}`, import.meta.url)), 'utf8');
+
+/**
+ * The hints block of a tool result without the attribution line (last line of every result):
+ * against the fake backend it names the backend's URL, whose port changes with every run, so
+ * golden outputs leave it out. null if no other hint remains. The attribution line itself is
+ * tested in test/unit/protocol.test.js and test/unit/about.test.js.
+ */
+export function goldenHints(text) {
+  if (!text) return null;
+  const lines = text.split('\n').filter((l) => !l.startsWith(`- ${ATTRIBUTION_KEY}`));
+  return lines.length > 1 ? lines.join('\n') : null;
+}
 
 /**
  * Starts a server whose responses are chosen by `route(url)` (a URL object), which returns

@@ -4,7 +4,7 @@ Decided 2026-11-27. Read this before making a release, or when a change might br
 
 ## Build version
 
-Every build identifies itself. `npm run build` runs `tsc` and then `scripts/build-info.mjs`, which writes `dist/build-info.json` (`version`, `commit`). The server reports that version in the MCP server info (`initialize`), in the User-Agent sent to Transitous (`motis-mcp/<version> (+<repo URL>)`), and in its startup line on stderr, together with the installed `@motis-project/motis-client` version (`motis-mcp <version> running (motis-client <version>, backend: …, timeout: …)`), which MCP clients usually copy into their server log.
+Every build identifies itself. `npm run build` runs `tsc` and then `scripts/build-info.mjs`, which writes `dist/build-info.json` (`version`, `commit`). The server reports that version in the MCP server info (`initialize`), in the User-Agent sent to Transitous (`motis-mcp/<version> (+<repo URL>)`), in its startup line on stderr, together with the installed `@motis-project/motis-client` version and the data attribution (`motis-mcp <version> running (motis-client <version>, backend: …, timeout: …). Data: …`), which MCP clients usually copy into their server log, and in the server instructions, which ask the agent to tell the user the versions and the data source once per session (not every client passes them on; the data attribution, without versions, is also the last hint of every tool result). All of these come from `src/about.ts`.
 
 | Build | Reported version |
 |---|---|
@@ -28,7 +28,7 @@ The public interface is what agents and configurations rely on: tool names, para
 
 ## Making a release
 
-1. On a branch `release/<version>`: `npm version <version> --no-git-tag-version` (updates `package.json` and `package-lock.json`), `npm test`, and once `npm run test:smoke` (live; usage policy). If tools, descriptions, hints or the README setup changed: the manual test in docs/desktop-test.md. Squash-merge into `main` as `release: v<version>` and push.
+1. On a branch `release/<version>`: `npm version <version> --no-git-tag-version` (updates `package.json` and `package-lock.json`), `npm test`, and once `npm run test:smoke` (live, so only once). If tools, descriptions, hints or the README setup changed: the manual test in docs/desktop-test.md. Squash-merge into `main` as `release: v<version>` and push.
 2. Tag the merge commit on `main` and push the tag: `git tag -a v<version> -m "v<version>"` and `git push origin v<version>`.
 3. `.github/workflows/release.yml` checks that the tag and `package.json` agree, runs `npm test` and `npm audit`, checks that the build reports exactly the tagged version, and creates a **draft** GitHub Release listing the commit titles since the previous tag.
 4. Edit the draft on GitHub: group the changes (added, changed, fixed), mark breaking changes and what users must change, then publish it.

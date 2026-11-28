@@ -4,9 +4,9 @@ A local MCP (Model Context Protocol) server that gives Claude Desktop and Claude
 
 It calls the [MOTIS](https://github.com/motis-project/motis) API of the public [Transitous](https://transitous.org) service **directly** from the MCP server's own Node.js process (via MOTIS' generated client [`@motis-project/motis-client`](https://www.npmjs.com/package/@motis-project/motis-client)). No extra service, no Docker container - just your own local process calling the backend directly.
 
-This project is a thin wrapper, not a data provider: each tool call is passed straight to the MOTIS API, and the response is only trimmed down to the fields an AI agent needs (see What you can do with it). It doesn't cache or correct the data - accuracy, coverage, and formatting are entirely down to Transitous/MOTIS (see Data source & usage policy below).
+This project is a thin wrapper, not a data provider: each tool call is passed straight to the MOTIS API, and the response is only trimmed down to the fields an AI agent needs (see [What you can do with it](#what-you-can-do-with-it)). It doesn't cache or correct the data - accuracy, coverage, and formatting are entirely down to Transitous/MOTIS (see [Data source & usage policy](#data-source--usage-policy) below).
 
-**Status:** early (version 0.x). The tools work against the public, best-effort Transitous service; tool parameters and outputs may still change between minor versions (see the release notes).
+**Status:** early (version 0.x). The tools work against the public Transitous service, which comes with no uptime guarantee; tool parameters and outputs may still change between minor versions (see the release notes).
 
 ## Why this exists
 
@@ -14,7 +14,7 @@ I wanted to plan a multi-stop Geocaching roundtrip through Brandenburg using reg
 
 ## What you can do with it
 
-Once the server is connected to an MCP-capable AI agent or assistant (see Requirements and setup), the agent gains six tools it can call on its own during a conversation:
+Once the server is connected to an MCP-capable AI agent or assistant (see [Requirements and setup](#requirements-and-setup)), the agent gains six tools it can call on its own during a conversation:
 
 | Tool | What it does |
 |---|---|
@@ -86,7 +86,7 @@ An agent typically calls `find_stations` first to resolve station names to IDs, 
 | VS Code (GitHub Copilot) | [Add and use MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers) |
 | Cursor | [Model Context Protocol (MCP)](https://cursor.com/docs/context/mcp) |
 | Google Antigravity (CLI, IDE, app) | [MCP servers](https://antigravity.google/docs/mcp/) (config file `~/.gemini/config/mcp_config.json`, same `mcpServers` format) |
-| ChatGPT | [Add custom MCP server](https://developers.openai.com/api/docs/guides/developer-mode) (remote servers only, see Requirements) |
+| ChatGPT | [Add custom MCP server](https://developers.openai.com/api/docs/guides/developer-mode) (remote servers only, see [Requirements](#requirements)) |
 
 Tips:
 
@@ -123,7 +123,7 @@ Optional environment variables:
 | Env var | Default | Purpose |
 |---|---|---|
 | `MOTIS_TIMEOUT_MS` | `20000` | Per-call backend timeout. A call that takes longer returns a tool error instead of leaving the agent waiting. |
-| `MOTIS_BASE_URL` | `https://api.transitous.org` | Point this at a self-hosted [MOTIS](https://github.com/motis-project/motis) instance to bypass the public Transitous instance and its usage policy entirely. |
+| `MOTIS_BASE_URL` | `https://api.transitous.org` | Base URL of the [MOTIS](https://github.com/motis-project/motis) instance to use. Change it only if you run your own MOTIS instance; the usage policy (see [Data source & usage policy](#data-source--usage-policy)) applies to the public instance. |
 
 Most clients accept them in the server entry, e.g. in the JSON format from step 2:
 
@@ -137,20 +137,22 @@ Most clients accept them in the server entry, e.g. in the JSON format from step 
 
 ## Data source & usage policy
 
-By default this server queries the public [transitous.org](https://transitous.org) instance of [MOTIS](https://github.com/motis-project/motis), a community-run, open-data (GTFS-based) routing engine - which is **not** Deutsche Bahn's own official backend.
+By default this server queries the public [MOTIS](https://github.com/motis-project/motis) instance of [Transitous](https://transitous.org), which describes itself as "a community-run provider-neutral international public transport routing service", "provided by a community of volunteers". It is **not** Deutsche Bahn's own official backend.
 
-Transitous is volunteer-run and aggregates open GTFS feeds across Europe, including DB's own published schedule data, so long-distance and regional German trains are covered - but it's a different data source with different tradeoffs (see Known limitations).
+Transitous aggregates open GTFS feeds across Europe, including DB's own published schedule data, so long-distance and regional German trains are covered - but it's a different data source with different tradeoffs (see [Known limitations](#known-limitations)).
 
 Transitous has a [usage policy](https://transitous.org/api/) worth knowing before you rely on this:
 
-- **Free/open-source and non-commercial use only.** This project is exactly that; if you fork it for something commercial, you'd need separate approval from the Transitous team.
-- **Attribution required**: their policy asks that a link to [transitous.org/sources/](https://transitous.org/sources/) be visible somewhere in any app using their data. This README's Third-party data attribution section is that visible place for this project.
-- **No hard rate limit, but "best-effort," volunteer-run infrastructure** - expect occasional downtime, and don't hammer it with high-volume automated use. If you have a use case that needs real volume, their policy asks that you reach out via [Matrix](https://matrix.to/#/%23transitous:matrix.spline.de) first.
-- **User-Agent must identify the app and give a way to contact you.** This project sends `motis-mcp/<version> (+https://github.com/esikora/motis-mcp)` (set in `src/index.ts`; the version identifies the build, e.g. `0.1.0` or `0.1.0+3.g1a2b3c4`) - if you fork this under a different repo, update it to point at your own fork per the policy.
+- **Open source and non-commercial use only:** their policy asks for source code under an open-source license and says "commercial use is not allowed". This project is open source and non-commercial.
+- **Attribution required**: their policy asks that a link to [transitous.org/sources/](https://transitous.org/sources/) be visible somewhere in any app using their data, that the conditions of those sources are respected, and in particular OpenStreetMap's [attribution guidelines](https://www.openstreetmap.org/copyright). This project shows the attribution in the [Third-party data attribution](#third-party-data-attribution) section of this README, in the server's startup line in your client's MCP log, and at the end of every tool result, for the agent to credit once per conversation (the server instructions also ask the agent to name the versions, for clients that pass them on).
+- **Best effort:** "We provide the service on a best-effort basis and reserve the right to stop providing it to any consumer at any time." Expect occasional downtime. If your requests might need significant resources, their policy asks you to contact the Transitous team first (see the [usage policy](https://transitous.org/api/) for how and when). Please keep your own request volume modest.
+- **User-Agent:** every request must name the application and its version and give a way of contact. This project sends `motis-mcp/<version> (+https://github.com/esikora/motis-mcp)` (set in `src/index.ts`; the version identifies the build, e.g. `0.1.0` or `0.1.0+3.g1a2b3c4`) - if you fork this under a different repo, update it to point at your own fork per the policy.
+
+Sources (checked 2026-11-28): the Transitous [homepage](https://transitous.org/) and [usage policy](https://transitous.org/api/) for the description and the points above (open source and non-commercial use, best effort, contact before significant resource use, User-Agent, attribution), their [data sources page](https://transitous.org/sources/) for the use of OpenStreetMap data, and the OpenStreetMap Foundation's [attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines). If something here no longer matches those pages, the pages apply.
 
 **What is sent where:** each tool call sends its parameters (search text, stop IDs, times and options) to the MOTIS instance - by default transitous.org - with the User-Agent above. The server itself stores nothing and keeps no logs beyond what your AI client records.
 
-If you'd rather point at your own infrastructure, set `MOTIS_BASE_URL` to any MOTIS instance you run yourself (see Configuration) - the policy above only applies to the public instance.
+If you'd rather point at your own infrastructure, set `MOTIS_BASE_URL` to any MOTIS instance you run yourself (see [Configuration](#configuration)) - the policy above only applies to the public instance.
 
 ## Known limitations
 
@@ -158,7 +160,7 @@ If you'd rather point at your own infrastructure, set `MOTIS_BASE_URL` to any MO
 - **No ticket/price data.** Unlike DB's own commercial APIs, this is a routing engine over open schedule data - don't expect fares or booking info.
 - No caching - every tool call hits the backend directly.
 - stdio transport only (no SSE/HTTP), so clients that only support remote MCP servers (e.g. ChatGPT web) can't use it.
-- The public Transitous instance is community/volunteer-run - no uptime SLA. Self-host MOTIS via `MOTIS_BASE_URL` if you need something more guaranteed.
+- No uptime guarantee for the public Transitous instance (see [Data source & usage policy](#data-source--usage-policy)).
 
 ## Combining with DB's official station boards
 
@@ -166,28 +168,31 @@ If you also want Deutsche Bahn's own, first-hand station boards (delays, platfor
 
 Things to know before adding it (as of November 2026):
 
-- **Registration required:** since version 3.0 it uses DB's new OpenBoards API, so you need an account on the [DB API Marketplace](https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards) and a subscription to the **Open Boards** product. The free plan (10 calls/second) is enough. Older versions used the Timetables API, which no longer accepts new subscriptions and is planned to be shut down around mid-2027, so use version 3 or later.
+- **Registration required:** since version 3.0 it uses DB's new OpenBoards API, so you need an account on the [DB API Marketplace](https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards) and a subscription to the **Open Boards** product (DB offers a free plan with 10 calls/second). Older versions used the Timetables API, which no longer accepts new subscriptions and is planned to be shut down around mid-2027, so new users need version 3 or later.
 - **Rail station boards only:** departures and arrivals of German rail stations, no journey planning. Journey planning, buses, trams and other countries stay with motis-mcp.
 - **Different station IDs:** it uses DB station numbers (e.g. `8000105` for Frankfurt(Main)Hbf), not the IDs of this server, so results of the two servers can't be passed to each other's tools.
 - We compared it with version 2 (Timetables API); version 3 has not been tested by us.
+
+Sources: db-timetable-mcp's [pull request #71](https://github.com/jorekai/db-timetable-mcp/pull/71) (version 3.0, OpenBoards; merged 2026-11-23), DB's [OpenBoards product page](https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards) (free plan, checked 2026-11-26) and DB's announcement to Timetables API users (no new subscriptions, shutdown around mid-2027; November 2026). Details and dates: [docs/data-sources.md](docs/data-sources.md) > "DB OpenBoards" and "Related MCP servers".
 
 In a spot check at Frankfurt(Main)Hbf, both sources agreed on almost all departures; DB's data was somewhat more complete for realtime details.
 
 ## Troubleshooting
 
-- **The client shows the server as disconnected / it errors immediately** - confirm `dist/index.js` exists (`npm run build`), that the path in your config is correct and absolute, and that the client can find `node` (see the tips under Setup steps).
-- **Which version is running? / Changes don't show up after an update** - the client runs the build in the folder your config points to. Its version is in `dist/build-info.json` there, written by `npm run build` (e.g. `0.1.0` for a release, `0.1.0+3.g1a2b3c4` for 3 commits after it); the server also reports it to the client on connect, but not every client displays it. It is also in the server's startup line in the client's MCP log, e.g. `motis-mcp 0.1.0 running (motis-client 2.11.4, …)` (Claude Desktop: the `mcp-server-<name>.log` file in its `logs` folder). After `git pull`, run `npm run build` and fully restart the client (see "Example: Claude Desktop"). If the version is right but the behaviour isn't, check that the config points to the folder you updated and not to another copy.
-- **Tool calls return an error mentioning an HTTP status** - most likely the public Transitous instance is temporarily down or overloaded (it's best-effort, volunteer-run). Wait and retry. If it persists, check [transitous.org](https://transitous.org) for a known-status announcement, or consider self-hosting MOTIS and pointing `MOTIS_BASE_URL` at it.
-- **A station name resolves to an oddly-named or unexpected result** - this is a data-source characteristic (see Known limitations), not a bug: `find_stations` returns whatever Transitous's geocoder ranks highest, which can be a sub-entity of a larger station complex. Check the `name` field of results before assuming the `id` is wrong.
+- **The client shows the server as disconnected / it errors immediately** - confirm `dist/index.js` exists (`npm run build`), that the path in your config is correct and absolute, and that the client can find `node` (see the tips under [Setup steps](#setup-steps)).
+- **Which version is running? / Changes don't show up after an update** - the client runs the build in the folder your config points to. Its version is in `dist/build-info.json` there, written by `npm run build` (e.g. `0.1.0` for a release, `0.1.0+3.g1a2b3c4` for 3 commits after it); the server also reports it to the client on connect, but not every client displays it. It is also in the server's startup line in the client's MCP log, e.g. `motis-mcp 0.1.0 running (motis-client 2.11.4, …)` (Claude Desktop: the `mcp-server-<name>.log` file in its `logs` folder). After `git pull`, run `npm run build` and fully restart the client (see [Example: Claude Desktop](#example-claude-desktop)). If the version is right but the behaviour isn't, check that the config points to the folder you updated and not to another copy.
+- **Tool calls return an error mentioning an HTTP status** - most likely the public Transitous instance is temporarily down or overloaded. Wait and retry. If it persists, check the status page linked from the Transitous [documentation](https://transitous.org/doc/) (checked 2026-11-28).
+- **A station name resolves to an oddly-named or unexpected result** - this is a data-source characteristic (see [Known limitations](#known-limitations)), not a bug: `find_stations` returns whatever Transitous's geocoder ranks highest, which can be a sub-entity of a larger station complex. Check the `name` field of results before assuming the `id` is wrong.
 
 ## Development
 
-Working on motis-mcp itself (building, tests, git workflow, internals)? See [README-DEV.md](README-DEV.md). Bug reports and suggestions are welcome as GitHub issues; for pull requests, please open an issue first (see [CONTRIBUTING.md](CONTRIBUTING.md)). Wrong or missing data (stations, times, delays, disruptions, coverage) is not a motis-mcp issue and cannot be fixed here: it comes from the operators' feeds via Transitous (see "Known limitations"), so please do not open issues for it. Security vulnerabilities: please report them privately, see [SECURITY.md](SECURITY.md).
+Working on motis-mcp itself (building, tests, git workflow, internals)? See [README-DEV.md](README-DEV.md). Bug reports and suggestions are welcome as GitHub issues; for pull requests, please open an issue first (see [CONTRIBUTING.md](CONTRIBUTING.md)). Wrong or missing data (stations, times, delays, disruptions, coverage) is not a motis-mcp issue and cannot be fixed here: it comes from the operators' feeds via Transitous (see [Known limitations](#known-limitations)), so please do not open issues for it. Security vulnerabilities: please report them privately, see [SECURITY.md](SECURITY.md).
 
 ## Third-party data attribution
 
 - **Transit data:** provided by [Transitous](https://transitous.org) from open GTFS/GTFS-RT feeds - see the list of [data sources and their licenses](https://transitous.org/sources/).
+- **Map data:** walking routes and distances, geocoding (station addresses) and some stop metadata are based on [OpenStreetMap](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Sources (checked 2026-11-28): the Transitous [data sources page](https://transitous.org/sources/) for the use of OpenStreetMap data, the OpenStreetMap Foundation's [attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) for the form of the credit.
 
 ## License
 
-This project's own code is [MIT-licensed](LICENSE). All dependencies (checked directly and transitively) are permissively licensed (MIT/ISC/BSD/Apache-2.0/CC0) - none impose copyleft obligations on this project. The one thing to be aware of is that the *data* returned by this server's tools comes from third parties under their own terms, not this project's license - see Data source & usage policy and Third-party data attribution above.
+This project's own code is [MIT-licensed](LICENSE). All dependencies (checked directly and transitively) are permissively licensed (MIT/ISC/BSD/Apache-2.0/CC0) - none impose copyleft obligations on this project. The one thing to be aware of is that the *data* returned by this server's tools comes from third parties under their own terms, not this project's license - see [Data source & usage policy](#data-source--usage-policy) and [Third-party data attribution](#third-party-data-attribution) above.

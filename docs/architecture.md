@@ -11,6 +11,7 @@ Source files, compiled to `dist/`:
 - `src/compact.ts`: pure functions from raw MOTIS responses to the compact tool output (unit-tested offline, and against golden outputs).
 - `src/products.ts`: transport kinds and their MOTIS modes (filter, line products, station products).
 - `src/hints.ts`: situational result hints for agents.
+- `src/about.ts`: what the server reports about itself: versions, backend and data attribution, as the server instructions, the attribution line at the end of every tool result and the startup line (one source, so they always agree).
 
 `src/index.ts`:
 
@@ -19,7 +20,9 @@ Source files, compiled to `dist/`:
 3. Registers 6 MCP tools on an `McpServer`, each one MOTIS endpoint: `find_stations` → `geocode`, `get_stop` → `stop`, `get_departures`/`get_arrivals` → `stoptimes`, `plan_journey` → `plan`, `get_trip` → `trip`. Each handler builds the MOTIS query itself, maps the raw response through the matching `compact*()` function, and is routed through `run()`, which applies the `MOTIS_TIMEOUT_MS` timeout, JSON-stringifies the result as the tool's text content, adds result hints, and turns thrown errors into `isError: true` results instead of letting them crash the process. All tools carry `readOnlyHint`/`openWorldHint` annotations. Which parameters each endpoint gets, and why (e.g. `detailedLegs=false`, `withAlerts=false`, `radius=300`), is in `docs/backend-behaviour.md` > "MOTIS requests".
 
    **Keep responses compact.** Raw responses are large: a 30-minute departure board at Berlin Hbf is far beyond MCP hosts' tool-output limits (Claude Code: ~25k tokens). Boards are additionally capped by `results` (default 20; one more entry is kept so the result can carry `moreAvailable: true`). New tools must go through a compaction function too.
-4. Connects over `StdioServerTransport`.
+4. Connects over `StdioServerTransport` and writes the startup line to stderr: versions, backend, timeout and the data attribution.
+
+   **Server instructions.** The `initialize` result carries `instructions` (`serverInstructions()` in `src/about.ts`): the server and motis-client versions and the data attribution (Transitous and OpenStreetMap, as their usage policy requires; another MOTIS instance is named instead of Transitous), with the request to tell the user once per session. They load in every session like the tool definitions, so keep them short. Not every client passes them to the model: Claude Desktop does not (desktop test, 2026-11-28), so `run()` also appends the attribution as the last hint of every tool result (`attributionHint()`): a keyed line `attribution: …` with Markdown links (the log keeps plain URLs), data rather than a command, without the versions; every tool description ends with the same short note announcing the result format, the hints block and that crediting the attribution once is enough (`RESULT_NOTE`), so the model meets the block as intended server output, not as unannounced advice inside a tool result. Per result, because a client can keep one server process for many conversations, so the server cannot tell when a conversation starts.
 
 `@motis-project/motis-client` ships its own TypeScript types (generated from MOTIS' OpenAPI spec). `src/compact.ts` still reads responses loosely (`any`), because fields can be missing.
 
@@ -45,7 +48,7 @@ Before shipping any change that touches request handling or logging, re-run the 
 
 ## Result hints
 
-`run(fn, hints?)` takes an optional function from `src/hints.ts` that maps the compact result (and the tool arguments, via a closure) to short advice for the agent. If it returns anything, `run()` adds a second text block `Hints:\n- …` after the JSON. Situational advice belongs there, not in the tool descriptions: every client loads the definitions in every session, and a budget test in `test/unit/protocol.test.js` caps `tools/list`. Concept: `docs/result-hints-concept.md`; triggers: `docs/backend-behaviour.md` > "Result hints".
+`run(fn, hints?)` takes an optional function from `src/hints.ts` that maps the compact result (and the tool arguments, via a closure) to short advice for the agent. After the JSON, `run()` adds a second text block `Hints:\n- …` with those hints and, always last, the attribution line (`attributionHint()` in `src/about.ts`), so every successful result has the block. Situational advice belongs there, not in the tool descriptions: every client loads the definitions in every session, and a budget test in `test/unit/protocol.test.js` caps `tools/list`. Concept: `docs/result-hints-concept.md`; triggers: `docs/backend-behaviour.md` > "Result hints".
 
 ## Adding a tool
 

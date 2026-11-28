@@ -22,10 +22,11 @@ const EXPECTED_TOOLS = {
 };
 
 let client;
+let init; // the initialize result of the shared client
 
 before(async () => {
   client = new McpTestClient();
-  await client.initialize();
+  init = await client.initialize();
 });
 
 after(async () => {
@@ -70,15 +71,24 @@ test('calling a tool with the wrong param type fails validation', async () => {
   assert.match(res.result.content[0].text, /Input validation error/);
 });
 
-test('the startup line on stderr names the server and motis-client versions', async () => {
+test('server info, instructions and startup line report the same versions and attribution', async () => {
   const { createRequire } = await import('node:module');
   const require = createRequire(import.meta.url);
   const server = require('../../dist/build-info.json').version;
   const motisClient = require('@motis-project/motis-client/package.json').version;
-  assert.ok(
-    client.stderr().includes(`motis-mcp ${server} running (motis-client ${motisClient}, backend: `),
-    client.stderr(),
-  );
+  const { attribution } = await import('../../dist/about.js');
+  const data = attribution('https://api.transitous.org'); // the default backend, plain (log)
+  const dataMd = attribution('https://api.transitous.org', 'markdown'); // for the model
+
+  assert.equal(init.result.serverInfo.version, server);
+  const { instructions } = init.result;
+  assert.ok(instructions?.includes(`motis-mcp ${server} (motis-client ${motisClient})`), instructions);
+  assert.ok(instructions.includes(dataMd), 'attribution (Markdown links) in the instructions');
+  assert.match(instructions, /Once per session/);
+
+  const stderr = client.stderr();
+  assert.ok(stderr.includes(`motis-mcp ${server} running (motis-client ${motisClient}, backend: `), stderr);
+  assert.ok(stderr.includes(`Data: ${data}`), 'attribution in the startup line');
 });
 
 test('stdout never carries anything but valid JSON-RPC lines', async () => {
@@ -92,7 +102,16 @@ test('stdout never carries anything but valid JSON-RPC lines', async () => {
 // every user. Situational advice belongs in result hints (src/hints.ts), not here. Raise the
 // limit deliberately, not to make a new option fit.
 // 2026-11-27: 10,500 → 11,000 for the get_stop lines (agreed with the maintainer).
-const TOOLS_LIST_BUDGET = 11_000;
+// 2026-11-28: 11,000 → 11,500 for the result note in every tool, which announces the hints
+// block, incl. the attribution line (agreed with the maintainer; about 420 characters).
+const TOOLS_LIST_BUDGET = 11_500;
+
+test('every tool description announces the result format, incl. the hints block', async () => {
+  const { tools } = (await client.listTools()).result;
+  for (const tool of tools) {
+    assert.ok(tool.description.includes('Results: JSON, then "Hints:"'), tool.name);
+  }
+});
 
 test(`tools/list stays within its size budget (${TOOLS_LIST_BUDGET} characters)`, async () => {
   const { tools } = (await client.listTools()).result;
@@ -372,6 +391,16 @@ test('station-local times end to end: real MOTIS responses served by a local fak
     const stations = await c.callTool('find_stations', { query: 'Wien Hauptbahnhof' }, { timeoutMs: 30000 });
     assert.equal(JSON.parse(stations.result.content[0].text)[0].tz, 'Europe/Vienna');
     assert.doesNotMatch(stations.result.content[1]?.text ?? '', /outside German time/);
+
+    // Every result ends with the attribution line, here for another MOTIS instance (the fake
+    // backend), so it names that instance instead of Transitous.
+    for (const res of [board, journeys, stations]) {
+      const last = (res.result.content[1]?.text ?? '').split('\n').at(-1);
+      assert.ok(last.startsWith('- attribution: '), last);
+      assert.ok(last.includes(`the MOTIS instance at http://127.0.0.1:${fake.address().port}`), last);
+      assert.ok(last.includes('[OpenStreetMap](https://www.openstreetmap.org/copyright)'), last);
+      assert.ok(!last.includes('motis-client'), 'no versions in the attribution line');
+    }
   } finally {
     await c.close();
     await new Promise((resolve) => fake.close(resolve));

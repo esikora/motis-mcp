@@ -19,6 +19,7 @@ Rebuild (`npm run build`) any time you change `src/`; the MCP host runs `dist/in
 npm run build     # compile TypeScript -> dist/, then write the build version (dist/build-info.json)
 npm start          # run the built server directly (for manual stdio testing)
 npm run inspect    # open the MCP Inspector against the built server
+npm run check:links # check the external links in the Markdown files (network; see below)
 ```
 
 ## Tests
@@ -38,9 +39,10 @@ Test internals and the manual stdout check are described in [docs/testing.md](do
 
 `.github/workflows/ci.yml` runs on every push, on pull requests to `main`, weekly (Monday morning, to catch breakage from new dependency releases) and manually. Each run does `npm ci`, `npm test` (build + offline tests) and `npm audit --omit=dev --audit-level=high`. Matrix: Node 22 and 24 on Linux, Node 24 on Windows (sized for the private repo's free Actions quota; Windows minutes count double). A newer push to the same branch cancels the older run.
 
-- The live smoke test is deliberately **not** part of CI (transitous.org usage policy); run `npm run test:smoke` manually.
+- The live smoke test is deliberately **not** part of CI (our own rule: transitous.org is a volunteer-run, best-effort service); run `npm run test:smoke` manually.
 - Third-party actions are pinned to full commit SHAs (version in a comment); Dependabot updates them.
 - `.github/dependabot.yml` opens weekly update PRs for npm packages and GitHub Actions, grouped (one PR for npm minor/patch, one for actions), only for releases at least 14 days old (supply-chain safety: compromised releases are usually found and pulled within that time; security updates for known vulnerabilities are not delayed). Major updates of `@types/node` are ignored on purpose: it stays at the lowest supported Node version (`engines`). Before merging an update of `@motis-project/motis-client`, check [docs/backend-behaviour.md](docs/backend-behaviour.md) > "MOTIS requests"; the golden tests catch output changes.
+- `.github/workflows/links.yml` checks the external links in the Markdown files weekly (Monday morning) and on demand (`npm run check:links` locally, `scripts/check-links.mjs`). It fails only on dead links (404/410, unknown host); sites that block automated requests (e.g. npmjs.com answers 403) or are briefly down show up as warnings in the log. API endpoints such as `api.transitous.org` are skipped. Relative links between the Markdown files are checked offline in `npm test` (`test/unit/links.test.js`).
 - `.gitattributes` enforces LF line endings in the repo and in working copies on all OSes.
 - `.github/workflows/release.yml` runs when a tag `vX.Y.Z` is pushed: it checks the tag against `package.json`, runs the offline tests and the audit, and creates a draft GitHub Release. Release steps and version rules: [docs/releases.md](docs/releases.md).
 
@@ -79,3 +81,4 @@ Test internals and the manual stdout check are described in [docs/testing.md](do
 - Decisions and open tasks go into `BACKLOG.md`; dated, verified facts go into the matching `docs/` file with a "Last verified" date.
 - No credentials or local private paths in repo files; API keys stay outside the repo.
 - User-facing content goes into `README.md`, developer-facing content into this file or `docs/`.
+- Claims about third parties (their policies, requirements, licences, products) cite the source with a link and a check date, so they can be re-checked. Our own rules and recommendations are worded as ours, not attributed to others.

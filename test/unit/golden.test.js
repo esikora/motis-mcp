@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { McpTestClient } from '../helpers/mcp-client.js';
-import { GOLDEN_CALLS, recordedRoute, startFixtureBackend } from '../helpers/fixture-backend.js';
+import { GOLDEN_CALLS, goldenHints, recordedRoute, startFixtureBackend } from '../helpers/fixture-backend.js';
 
 let backend;
 let client;
@@ -31,6 +31,6 @@ for (const [name, [tool, args]] of Object.entries(GOLDEN_CALLS)) {
     const [json, hints] = res.result.content;
     assert.equal(res.result.isError, undefined, json.text);
     assert.deepEqual(JSON.parse(json.text), golden.result);
-    assert.equal(hints?.text ?? null, golden.hints);
+    assert.equal(goldenHints(hints?.text), golden.hints);
   });
 }

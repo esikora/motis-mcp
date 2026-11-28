@@ -6,7 +6,7 @@
 
 Decision: no tool that reports the server's own version or other server info.
 
-Reasons: tool definitions load in every session and `tools/list` is near its size budget (test/unit/protocol.test.js); a seventh tool adds noise to every tool choice for a question that rarely comes up. The version is already available without one: in the MCP handshake (`serverInfo.version`, shown e.g. by the MCP Inspector, not by Claude Desktop), in the server's startup line in the client's MCP log (with the motis-client version), and in `dist/build-info.json` (README > Troubleshooting; docs/releases.md > "Build version").
+Reasons: tool definitions load in every session and `tools/list` is near its size budget (test/unit/protocol.test.js); a seventh tool adds noise to every tool choice for a question that rarely comes up. The version is already available without one: in the MCP handshake (`serverInfo.version`, shown e.g. by the MCP Inspector, not by Claude Desktop), in the server's startup line in the client's MCP log (with the motis-client version), in the server instructions (for clients that pass them on), and in `dist/build-info.json` (README > Troubleshooting; docs/releases.md > "Build version").
 
 Revisit when: bug reports from users need the version (cheaper option first: add it to error messages), or behaviour differs between versions in a way the model needs to know.
 

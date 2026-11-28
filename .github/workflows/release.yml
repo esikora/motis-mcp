@@ -3,7 +3,7 @@ name: Release
 # Runs when a version tag vX.Y.Z is pushed (docs/releases.md > "Making a release"):
 # checks tag and package.json agree, runs the offline tests, and creates a DRAFT GitHub Release
 # with the commit titles since the previous tag. The maintainer edits and publishes the draft.
-# No live smoke test here (transitous.org usage policy): run it before tagging.
+# No live smoke test here (live calls stay out of CI, see ci.yml): run it before tagging.
 
 on:
   push:

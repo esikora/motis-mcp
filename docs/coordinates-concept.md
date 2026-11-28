@@ -27,7 +27,7 @@ All in the `plan` endpoint already used by `plan_journey` (parameters: docs/moti
 
 ## To investigate first
 
-A few live calls (about five; usage policy) before implementing:
+A few live calls (about five; live calls are rationed, see AGENTS.md rule 3) before implementing:
 
 - What Transitous returns for coordinates far from any stop (a forest cache): walk legs, their fields, `direct`, errors.
 - The effective caps on Transitous for `maxPreTransitTime`/`maxPostTransitTime` and `maxDirectTime` (does a larger value take effect, or is it silently capped?), and for `maxMatchingDistance`.

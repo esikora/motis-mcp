@@ -1,0 +1,33 @@
+name: Links
+
+# External links in the Markdown files (scripts/check-links.mjs). Weekly and on demand only, not
+# on push: sites outside our control can fail at any time. Relative links are checked offline in
+# `npm test`. Fails only on dead links (404/410, unknown host); blocked or flaky sites are
+# warnings in the log. Calls no API endpoints (api.transitous.org is skipped).
+
+on:
+  schedule:
+    # Weekly, Monday 05:41 UTC (after the weekly CI run).
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Check external links
+        run: node scripts/check-links.mjs

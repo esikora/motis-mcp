@@ -1,6 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { createRequire } from 'node:module';
 import { z } from 'zod';
 import {
   compactBoard,
@@ -17,27 +16,12 @@ import {
   transitModes,
 } from './products.js';
 import { boardHints, journeyHints, stationHints, zoneHints } from './hints.js';
+import { attributionHint, readVersions, serverInstructions, startupLine, type About } from './about.js';
 
-// The version identifies the build: dist/build-info.json, written by `npm run build`
-// (scripts/build-info.mjs, docs/releases.md). Falls back to package.json after a bare `tsc`.
-const require = createRequire(import.meta.url);
-const version = (() => {
-  try {
-    return (require('./build-info.json') as { version: string }).version;
-  } catch {
-    return (require('../package.json') as { version: string }).version;
-  }
-})();
-
-// The installed MOTIS client, read at runtime so the startup log shows what actually runs
-// (the package has no `exports` map, so its package.json can be required).
-const motisClientVersion = (() => {
-  try {
-    return (require('@motis-project/motis-client/package.json') as { version: string }).version;
-  } catch {
-    return 'unknown';
-  }
-})();
+// The build version (dist/build-info.json, docs/releases.md) and the installed MOTIS client,
+// read once at runtime. With the backend they are what the server reports about itself
+// (src/about.ts): server info, server instructions and the startup line, from one source.
+const { version, motisClientVersion } = readVersions();
 
 // The MCP stdio transport writes JSON-RPC via process.stdout.write directly, never
 // via console.log - so redirecting console.log to stderr here is always safe and
@@ -58,8 +42,11 @@ const timeoutMs = Number(process.env.MOTIS_TIMEOUT_MS) > 0
   ? Number(process.env.MOTIS_TIMEOUT_MS)
   : DEFAULT_TIMEOUT_MS;
 
-// Per transitous.org's usage policy, the User-Agent must identify the app and give a
-// way to contact the operator - this points at the project repo.
+const about: About = { version, motisClientVersion, baseUrl };
+
+// Per transitous.org's usage policy (https://transitous.org/api/, checked 2026-11-28), the
+// User-Agent must name the application and its version and give a way of contact - this
+// points at the project repo.
 const motis = createMotis({
   baseUrl,
   userAgent: `motis-mcp/${version} (+https://github.com/esikora/motis-mcp)`,
@@ -67,7 +54,9 @@ const motis = createMotis({
   timeoutMs: timeoutMs + 1000,
 });
 
-const server = new McpServer({ name: 'motis-mcp', version });
+// The instructions reach the model at connect: once per session it tells the user the versions
+// and the data attribution (Transitous usage policy), from the same source as the startup line.
+const server = new McpServer({ name: 'motis-mcp', version }, { instructions: serverInstructions(about) });
 
 type ToolResult = {
   content: Array<{ type: 'text'; text: string }>;
@@ -94,10 +83,10 @@ async function run<T>(fn: () => Promise<T>, hints?: (result: T) => string[]): Pr
   try {
     const result = await withTimeout(fn(), timeoutMs);
     const content: ToolResult['content'] = [{ type: 'text', text: JSON.stringify(result) }];
-    const notes = hints?.(result) ?? [];
-    if (notes.length > 0) {
-      content.push({ type: 'text', text: `Hints:\n${notes.map((n) => `- ${n}`).join('\n')}` });
-    }
+    // Situational hints, then always the attribution line, so every client shows the model
+    // where the data comes from - not all of them pass the instructions on.
+    const notes = [...(hints?.(result) ?? []), attributionHint(about)];
+    content.push({ type: 'text', text: `Hints:\n${notes.map((n) => `- ${n}`).join('\n')}` });
     return { content };
   } catch (err) {
     // src/motis.ts turns backend errors into Errors with the MOTIS message and HTTP status.
@@ -116,7 +105,7 @@ async function board(kind: 'departure' | 'arrival', args: { stopId: string; when
     window: (args.duration ?? 30) * 60,
     arriveBy: kind === 'arrival',
     direction: 'LATER',
-    // Related stops of the same hub (S-Bahn, U-Bahn, bus stops), as the client did.
+    // Related stops of the same hub (S-Bahn, U-Bahn, bus stops).
     radius: 300,
     mode: transitModes(args.products),
     // Alerts (disruption notices) come per entry; compactBoard lists each one once.
@@ -145,8 +134,12 @@ const isoDateTime = z
 // needed to call a tool correctly; situational advice comes as result hints (src/hints.ts).
 // Each tool stays self-contained, because some clients load definitions one at a time.
 
-// Times are converted to each station's own zone in src/compact.ts (the client alone would
-// format everything in Europe/Berlin) - see docs/backend-behaviour.md > "Time zones".
+// What every result holds, so the model knows the hints block is intended server output (it
+// would otherwise meet advice inside a tool result unannounced). In every tool, like TIME_NOTE.
+const RESULT_NOTE = 'Results: JSON, then "Hints:" (situational advice; attribution, credit once).';
+
+// Times are converted to each station's own zone in src/compact.ts - see
+// docs/backend-behaviour.md > "Time zones".
 const TIME_NOTE =
   "Times are ISO 8601 in each station's local time with its UTC offset; stops carry their " +
   'IANA `tz` (none = German time). Delays in seconds (positive = late). Planned values equal ' +
@@ -177,11 +170,10 @@ server.registerTool(
     title: 'Find stations',
     description:
       'Search stops/stations by name (e.g. "Berlin Hbf", "Alexanderplatz", a town name). Returns ' +
-      'a ranked list of stops only (no addresses or POIs), each with id, name, type, ' +
-      'coordinates, IANA `tz` and, where known, `products`. Call this first: every other tool ' +
+      'a ranked list of stops only (no addresses or POIs). Call this first: every other tool ' +
       'takes an id, never a name. Ids are opaque; never guess, hardcode or reuse them across ' +
       'sessions. The same station can appear under several ids (one per data feed); any of them ' +
-      'works.',
+      'works. ' + RESULT_NOTE,
     inputSchema: {
       query: z.string().min(1).describe('Station, stop or town name.'),
       results: z.number().int().min(1).max(20).optional()
@@ -213,7 +205,7 @@ server.registerTool(
       'Stop/station details by id: name, coordinates, IANA `tz`, products and the lines serving ' +
       'it by product, as named in the feeds (long-distance names mix line numbers, train numbers ' +
       'and bare products like `ICE`; the boards and plan_journey show the actual trains). Use ' +
-      'find_stations first if you only have a name.',
+      'find_stations first if you only have a name. ' + RESULT_NOTE,
     inputSchema: {
       id: z.string().min(1).describe(ID_PARAM),
     },
@@ -248,7 +240,7 @@ const boardDescription = (kind: 'departures' | 'arrivals') =>
   `the \`tripId\` of each vehicle run (for get_trip), ordered by ${kind === 'departures' ? 'departure' : 'arrival'} ` +
   "time. Large stations include related stops of the same hub; each entry's `stop` is the exact " +
   'stop/platform. Disruption notices are listed once in `alerts`; entries refer to them by index. ' +
-  'Use find_stations first if you only have a name. ' + TIME_NOTE;
+  'Use find_stations first if you only have a name. ' + TIME_NOTE + ' ' + RESULT_NOTE;
 
 server.registerTool(
   'get_departures',
@@ -282,7 +274,7 @@ server.registerTool(
       'platform and a `tripId` for get_trip (legs list no intermediate stops). For later or ' +
       'earlier journeys, call again with the same arguments, but with `departure`/`arrival` ' +
       'replaced by `laterThan`/`earlierThan` set to the returned `laterRef`/`earlierRef`. No ' +
-      'ticket or price data. ' + TIME_NOTE,
+      'ticket or price data. ' + TIME_NOTE + ' ' + RESULT_NOTE,
     inputSchema: {
       from: z.string().min(1).describe(`Origin: ${ID_PARAM}`),
       to: z.string().min(1).describe(`Destination: ${ID_PARAM}`),
@@ -383,7 +375,7 @@ server.registerTool(
       'platforms. Covers the whole run, not just the leg the `tripId` came from (an ICE taken ' +
       'from Berlin may start in Hamburg). Use it to check whether a train or bus is on time. A ' +
       'trip id encodes its date: take it from a board or journey of the wanted day, never edit ' +
-      'it. ' + TIME_NOTE,
+      'it. ' + TIME_NOTE + ' ' + RESULT_NOTE,
     inputSchema: {
       tripId: z.string().min(1).describe('`tripId` from a plan_journey leg or a board entry.'),
     },
@@ -395,7 +387,4 @@ server.registerTool(
 );
 
 await server.connect(new StdioServerTransport());
-log(
-  `motis-mcp ${version} running (motis-client ${motisClientVersion}, backend: ${baseUrl}, ` +
-    `timeout: ${timeoutMs}ms)`,
-);
+log(startupLine(about, timeoutMs));
