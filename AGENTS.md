@@ -19,7 +19,7 @@ A local MCP (Model Context Protocol) server, stdio transport, that exposes Germa
 | `test/fixtures/`, `test/helpers/` | Recorded MOTIS responses and golden outputs; MCP test client and fake backend | adding a tool or a golden case |
 | `test/smoke/` | Live chained test against Transitous | verifying against the real backend (sparingly) |
 | `scripts/` | Golden-output recorder; build version; link check; DB vs. Transitous comparison | changing outputs on purpose; adding links to docs; re-checking DB |
-| `.github/` | CI, release workflow, Dependabot | changing CI or releases |
+| `.github/` | CI, release, dependency review and link-check workflows, Dependabot | changing CI or releases |
 | `docs/architecture.md` | How the server is built, stdout defence and dependency rules, errors, adding a tool | adding/changing a tool, touching `run()` or startup, adding a dependency |
 | `docs/motis-api.md` | All MOTIS endpoints and parameters, marked used/unused | new tools or parameters |
 | `docs/releases.md` | Build version, version rules, release steps | releasing; changes that may break agents or configs |

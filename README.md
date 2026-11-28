@@ -53,13 +53,15 @@ An agent typically calls `find_stations` first to resolve station names to IDs, 
 1. **Get and build the server** (works the same on macOS, Linux and Windows - plain npm scripts):
 
    ```bash
-   git clone https://github.com/esikora/motis-mcp.git
+   git clone --branch v0.1.0 https://github.com/esikora/motis-mcp.git
    cd motis-mcp
    npm install
    npm run build
    ```
 
-   This produces `dist/index.js`. Run `npm run build` again after every update of the code (e.g. after `git pull`); MCP clients run the built file and don't build TypeScript for you.
+   `v0.1.0` is the latest release (see [Releases](https://github.com/esikora/motis-mcp/releases)); without `--branch v0.1.0` you get the current development state of `main` instead. This produces `dist/index.js`. MCP clients run the built file and don't build TypeScript for you.
+
+   To update to a newer release later: `git fetch --tags`, `git checkout v<version>`, `npm install`, `npm run build`, then fully restart your client.
 
 2. **Register the server in your AI client** as a local (stdio) server: the command is `node`, the only argument is the **absolute** path to `dist/index.js`, and optional environment variables come from Configuration below. Many clients (e.g. Claude Desktop, Cursor, Google Antigravity) use this JSON shape; others use a different format (e.g. VS Code uses a `servers` key, Codex CLI a TOML file):
 
@@ -180,7 +182,7 @@ In a spot check at Frankfurt(Main)Hbf, both sources agreed on almost all departu
 ## Troubleshooting
 
 - **The client shows the server as disconnected / it errors immediately** - confirm `dist/index.js` exists (`npm run build`), that the path in your config is correct and absolute, and that the client can find `node` (see the tips under [Setup steps](#setup-steps)).
-- **Which version is running? / Changes don't show up after an update** - the client runs the build in the folder your config points to. Its version is in `dist/build-info.json` there, written by `npm run build` (e.g. `0.1.0` for a release, `0.1.0+3.g1a2b3c4` for 3 commits after it); the server also reports it to the client on connect, but not every client displays it. It is also in the server's startup line in the client's MCP log, e.g. `motis-mcp 0.1.0 running (motis-client 2.11.4, …)` (Claude Desktop: the `mcp-server-<name>.log` file in its `logs` folder). After `git pull`, run `npm run build` and fully restart the client (see [Example: Claude Desktop](#example-claude-desktop)). If the version is right but the behaviour isn't, check that the config points to the folder you updated and not to another copy.
+- **Which version is running? / Changes don't show up after an update** - the client runs the build in the folder your config points to. Its version is in `dist/build-info.json` there, written by `npm run build` (e.g. `0.1.0` for a release, `0.1.0+3.g1a2b3c4` for 3 commits after it); the server also reports it to the client on connect, but not every client displays it. It is also in the server's startup line in the client's MCP log, e.g. `motis-mcp 0.1.0 running (motis-client 2.11.4, …)` (Claude Desktop: the `mcp-server-<name>.log` file in its `logs` folder). After updating (a newer release, or `git pull` on `main`), run `npm install` and `npm run build` and fully restart the client (see [Example: Claude Desktop](#example-claude-desktop)). If the version is right but the behaviour isn't, check that the config points to the folder you updated and not to another copy.
 - **Tool calls return an error mentioning an HTTP status** - most likely the public Transitous instance is temporarily down or overloaded. Wait and retry. If it persists, check the status page linked from the Transitous [documentation](https://transitous.org/doc/) (checked 2026-11-28).
 - **A station name resolves to an oddly-named or unexpected result** - this is a data-source characteristic (see [Known limitations](#known-limitations)), not a bug: `find_stations` returns whatever Transitous's geocoder ranks highest, which can be a sub-entity of a larger station complex. Check the `name` field of results before assuming the `id` is wrong.
 

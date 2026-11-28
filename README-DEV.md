@@ -37,11 +37,13 @@ Test internals and the manual stdout check are described in [docs/testing.md](do
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push, on pull requests to `main`, weekly (Monday morning, to catch breakage from new dependency releases) and manually. Each run does `npm ci`, `npm test` (build + offline tests) and `npm audit --omit=dev --audit-level=high`. Matrix: Node 22 and 24 on Linux, Node 24 on Windows (sized for the private repo's free Actions quota; Windows minutes count double). A newer push to the same branch cancels the older run.
+`.github/workflows/ci.yml` runs on every push, on pull requests to `main`, weekly (Monday morning, to catch breakage from new dependency releases) and manually. Each run does `npm ci`, `npm test` (build + offline tests) and `npm audit --omit=dev --audit-level=high`. Matrix: Node 22 and 24 on Linux and Windows. A newer push to the same branch cancels the older run.
 
 - The live smoke test is deliberately **not** part of CI (our own rule: transitous.org is a volunteer-run, best-effort service); run `npm run test:smoke` manually.
 - Third-party actions are pinned to full commit SHAs (version in a comment); Dependabot updates them.
 - `.github/dependabot.yml` opens weekly update PRs for npm packages and GitHub Actions, grouped (one PR for npm minor/patch, one for actions), only for releases at least 14 days old (supply-chain safety: compromised releases are usually found and pulled within that time; security updates for known vulnerabilities are not delayed). Major updates of `@types/node` are ignored on purpose: it stays at the lowest supported Node version (`engines`). Before merging an update of `@motis-project/motis-client`, check [docs/backend-behaviour.md](docs/backend-behaviour.md) > "MOTIS requests"; the golden tests catch output changes.
+- `.github/workflows/dependency-review.yml` runs on pull requests to `main` (e.g. Dependabot's or a contributor's) and fails if the pull request adds or changes dependencies with known vulnerabilities of severity high or above, the same threshold as `npm audit` in CI. Local squash-merges into `main` don't go through a pull request, so for them `npm audit` in CI is the check.
+- Code scanning (CodeQL default setup, JavaScript/TypeScript and Actions), secret scanning with push protection and private vulnerability reporting are enabled in the repository settings (since 2026-11-28).
 - `.github/workflows/links.yml` checks the external links in the Markdown files weekly (Monday morning) and on demand (`npm run check:links` locally, `scripts/check-links.mjs`). It fails only on dead links (404/410, unknown host); sites that block automated requests (e.g. npmjs.com answers 403) or are briefly down show up as warnings in the log. API endpoints such as `api.transitous.org` are skipped. Relative links between the Markdown files are checked offline in `npm test` (`test/unit/links.test.js`).
 - `.gitattributes` enforces LF line endings in the repo and in working copies on all OSes.
 - `.github/workflows/release.yml` runs when a tag `vX.Y.Z` is pushed: it checks the tag against `package.json`, runs the offline tests and the audit, and creates a draft GitHub Release. Release steps and version rules: [docs/releases.md](docs/releases.md).
@@ -55,7 +57,7 @@ Test internals and the manual stdout check are described in [docs/testing.md](do
 - Never commit directly to `main`. Work on a branch per task, `feature/<short-name>` or `bugfix/<short-name>` (`release/<version>` for a version bump, see [docs/releases.md](docs/releases.md)).
 - `npm test` must pass on the branch before merging.
 - Squash the branch into a single commit on `main`: either GitHub "Squash and merge" on a pull request, or locally `git switch main && git merge --squash <branch> && git commit`. Delete the branch afterwards.
-- Branch protection is not enforced yet (private repo on GitHub Free), so this is a convention for now.
+- Rulesets (repository settings, no bypass): `main` cannot be force-pushed or deleted, and `v*` tags cannot be moved or deleted (creating new ones is allowed). So history and published releases stay as they are; a pull request is not required, so the local squash-merge above works. Working on a branch is still a convention, not enforced.
 
 ## Documentation map
 

@@ -18,8 +18,7 @@ on:
 permissions:
   contents: read
 
-# One run per branch/PR at a time; a newer push cancels the older run
-# (saves Actions minutes on the private repo's free quota).
+# One run per branch/PR at a time; a newer push cancels the older run.
 concurrency:
   group: ci-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
@@ -31,14 +30,11 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      # Sized for the free Actions quota of a private repo (Windows minutes count double):
-      # Linux on the engines floor (22) and current LTS (24), Windows on 24 only.
-      # Widen to the full OS x Node matrix once the repo is public.
+      # Linux and Windows (development happens on Windows) on the engines floor (22) and the
+      # current LTS (24). Actions minutes are free for public repositories.
       matrix:
-        include:
-          - { os: ubuntu-latest, node: 22 }
-          - { os: ubuntu-latest, node: 24 }
-          - { os: windows-latest, node: 24 }
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

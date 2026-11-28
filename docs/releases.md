@@ -28,7 +28,7 @@ The public interface is what agents and configurations rely on: tool names, para
 
 ## Making a release
 
-1. On a branch `release/<version>`: `npm version <version> --no-git-tag-version` (updates `package.json` and `package-lock.json`), `npm test`, and once `npm run test:smoke` (live, so only once). If tools, descriptions, hints or the README setup changed: the manual test in docs/desktop-test.md. Squash-merge into `main` as `release: v<version>` and push.
+1. On a branch `release/<version>`: `npm version <version> --no-git-tag-version` (updates `package.json` and `package-lock.json`), `npm test`, and once `npm run test:smoke` (live, so only once). If tools, descriptions, hints or the README setup changed: the manual test in docs/desktop-test.md. Update the version in README > "Setup steps" (`git clone --branch v<version>`). Squash-merge into `main` as `release: v<version>` and push.
 2. Tag the merge commit on `main` and push the tag: `git tag -a v<version> -m "v<version>"` and `git push origin v<version>`.
 3. `.github/workflows/release.yml` checks that the tag and `package.json` agree, runs `npm test` and `npm audit`, checks that the build reports exactly the tagged version, and creates a **draft** GitHub Release listing the commit titles since the previous tag.
 4. Edit the draft on GitHub: group the changes (added, changed, fixed), mark breaking changes and what users must change, then publish it.
