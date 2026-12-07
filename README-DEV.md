@@ -37,7 +37,7 @@ Test internals and the manual stdout check are described in [docs/testing.md](do
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push, on pull requests to `main`, weekly (Monday morning, to catch breakage from new dependency releases) and manually. Each run does `npm ci`, `npm test` (build + offline tests) and `npm audit --omit=dev --audit-level=high`. Matrix: Node 22 and 24 on Linux and Windows. A newer push to the same branch cancels the older run.
+`.github/workflows/ci.yml` runs on every push (except to Dependabot's branches: their pull requests run it), on pull requests to `main`, weekly (Monday morning, to catch breakage from new dependency releases) and manually. Each run does `npm ci`, `npm test` (build + offline tests) and `npm audit --omit=dev --audit-level=high`. Matrix: Node 22 and 24 on Linux and Windows. A newer push to the same branch cancels the older run.
 
 - The live smoke test is deliberately **not** part of CI (our own rule: transitous.org is a volunteer-run, best-effort service); run `npm run test:smoke` manually.
 - Third-party actions are pinned to full commit SHAs (version in a comment); Dependabot updates them.

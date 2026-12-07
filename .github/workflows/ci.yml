@@ -7,6 +7,9 @@ name: CI
 
 on:
   push:
+    # Dependabot branches always come with a pull request, which runs CI (on the merge
+    # into main). A push run as well would share the concurrency group and get cancelled.
+    branches-ignore: ['dependabot/**']
   pull_request:
     branches: [main]
   schedule:
